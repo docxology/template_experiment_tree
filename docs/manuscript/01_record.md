@@ -8,5 +8,5 @@ part of the research record.
 
 The store persists a schema-checked JSON representation. Local scripts
 orchestrate the engine for deliberate initialization, recording, reports, and
-manuscript-variable generation. A fresh store is required for initialization.
-A retained store is used for inspecting the example.
+manuscript-variable generation. Initialization refuses to overwrite an existing store unless explicitly
+forced. Use a retained store to inspect the example.
