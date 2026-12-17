@@ -35,6 +35,6 @@ Technical reference for the living-record exemplar. Companion to
 | Manuscript values | generated `{{EXP_*}}` variables from `manuscript_variables.json`; a token with no tree backing fails |
 | Configuration | `manuscript/config.yaml` |
 
-Decision memory and verifier hardening follow [`docs/rules/memory_and_decision_records.md`](../../../docs/rules/memory_and_decision_records.md):
+Decision memory and verifier hardening follow [`docs/rules/memory_and_decision_records.md`](https://github.com/docxology/template/blob/ce983dbf5f0bb7cca7cd0f012ccb6be9e36a2775/docs/rules/memory_and_decision_records.md):
 record every experiment as an answered tree node with its evidence path, and
 never edit answered nodes (regenerate the manuscript from the tree instead).

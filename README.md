@@ -1,5 +1,7 @@
 # template_experiment_tree
 
+See the [documentation index](docs/README.md) for the interface reference and technical companion.
+
 A living research record where every experiment is a node in a
 version-controlled experiment tree with **frozen nodes**. Inspired by the
 OpenResearch ideas (MIT-licensed inspiration only; no upstream code copied),
@@ -29,7 +31,7 @@ uv run --no-sync --offline --project projects/templates/template_experiment_tree
   python projects/templates/template_experiment_tree/scripts/z_generate_manuscript_variables.py
 ```
 
-Prepare the own environment using the [shared run surface](../../README.md#run-surface)
+Prepare the own environment using the [shared run surface](https://github.com/docxology/template/blob/ce983dbf5f0bb7cca7cd0f012ccb6be9e36a2775/docs/RUN_GUIDE.md)
 or the standalone guide before running these commands. `init_tree.py` belongs
 to a deliberately new empty fork, not a refresh of an existing frozen store.
 Record an answer only from an actual measured experiment; never copy a literal
@@ -111,5 +113,5 @@ node in the tree. Counts are generated, never hand-typed.
 
 Default CI builds this template's wheel and runs focused behavioral tests. Further
 hardening can add durable event replay, concurrent writers and recovery from interrupted exports. The complete suites and native/provider acceptance remain opt-in;
-see [functional CI and hardening](../../../docs/development/ci.md) for commands
+see [functional CI and hardening](https://github.com/docxology/template/blob/ce983dbf5f0bb7cca7cd0f012ccb6be9e36a2775/docs/development/ci.md) for commands
 and the evidence each lane establishes.
