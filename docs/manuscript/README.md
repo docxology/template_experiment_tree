@@ -17,7 +17,18 @@ canonical top-level `manuscript/` precedence.
 projection="$(mktemp -d)"
 SOURCE="$projection/template_experiment_tree"
 mkdir -p "$SOURCE"
-git archive HEAD docs/manuscript | tar -xf - -C "$SOURCE"
+revision="$(git rev-parse HEAD)"
+epoch="$(git show -s --format=%ct "$revision")"
+git archive "$revision" docs/manuscript | tar -xf - -C "$SOURCE"
+git -C "$SOURCE" init -q
+git -C "$SOURCE" add docs/manuscript
+GIT_AUTHOR_DATE="$epoch +0000" GIT_COMMITTER_DATE="$epoch +0000" \
+  git -C "$SOURCE" -c core.hooksPath=/dev/null \
+  -c user.name='Manuscript projection' -c user.email='projection@example.invalid' \
+  commit -qm 'Stage frozen manuscript source'
+test "$(git -C "$SOURCE" rev-parse HEAD:docs/manuscript)" = \
+  "$(git rev-parse "$revision:docs/manuscript")"
+export SOURCE_DATE_EPOCH="$epoch"
 ```
 
 Run these commands from the prepared Template checkout using a fresh
