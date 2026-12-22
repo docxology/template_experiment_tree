@@ -1,24 +1,21 @@
 # template_experiment_tree
 
-See the [documentation index](docs/README.md) for the interface reference and technical companion.
-
 A living research record where every experiment is a node in a
 version-controlled experiment tree with **frozen nodes**. Inspired by the
 OpenResearch ideas (MIT-licensed inspiration only; no upstream code copied),
 this exemplar complements `template_autoresearch_project` and
 `template_autoscientists` by making the *record itself* the durable
-artifact. Freezing preserves a preregistration or plan. A provisional node
-can receive a measured answer and becomes terminal. The manuscript is a
-deterministic projection of the tree state.
+artifact: nodes are preregistered (frozen) before being run and may never
+be back-filled, and the manuscript is a deterministic projection of the
+tree state.
 
 ## What it honestly shows
 
 - Answered nodes (`win`/`loss`/`dead_end`) form the results table.
 - Frozen nodes are preregistrations; answering them raises.
 - Dead ends are a first-class negative-result registry.
-- Run-derived manuscript values come from the tree (`{{EXP_*}}` tokens).
-  The [API guide](docs/api/README.md#report-and-manuscript-outputs) describes
-  how the mapping resolver and SDK file writer handle unbacked tokens.
+- Every manuscript number is generated from the tree (`{{EXP_*}}` tokens);
+  a token with no tree backing fails hydration.
 
 ## Quick start
 
@@ -32,14 +29,12 @@ uv run --no-sync --offline --project projects/templates/template_experiment_tree
   python projects/templates/template_experiment_tree/scripts/z_generate_manuscript_variables.py
 ```
 
-Prepare the monorepo environment using the [shared run surface](https://github.com/docxology/template/blob/ce983dbf5f0bb7cca7cd0f012ccb6be9e36a2775/docs/RUN_GUIDE.md)
+Prepare the own environment using the [shared run surface](../../README.md#run-surface)
 or the standalone guide before running these commands. `init_tree.py` belongs
 to a deliberately new empty fork, not a refresh of an existing frozen store.
-The pinned Template monorepo retains the illustrative tree. The standalone
-export needs a local store before the report or variable generator can run.
-See the [store and script contracts](docs/api/README.md#local-store) for the
-inputs and generated files. Record an answer only from an actual measured
-experiment; never copy a literal negative-result command as evidence.
+Record an answer only from an actual measured experiment; never copy a literal
+negative-result command as evidence. The bundled tree demonstrates the record
+mechanics, not new empirical findings.
 
 ## When to use this template
 
@@ -63,8 +58,8 @@ projects/templates/template_experiment_tree/tests --cov=projects/templates/templ
 This is a canonical public exemplar of the template monorepo: run it via the
 template monorepo (`uv run python scripts/...` from the repo root as shown
 above) or fork it standalone (see `STANDALONE.md`; the clean-copy command is in
-`STANDALONE.md`). Preserve frozen preregistrations and answered records
-when continuing the tree in this project or a fork.
+`STANDALONE.md`). Keep tree nodes frozen — template integrity means answered
+nodes never change, in this repo or in a fork.
 
 ## Publication and rendering
 
@@ -108,7 +103,7 @@ _Status legend: ✅ published (durable identifier recorded in `config.yaml`) · 
 
 Publication state: draft (source repository: https://github.com/docxology/template) (DOI forthcoming — see `manuscript/config.yaml`,
 `publication.status: draft`). Claim boundary: the manuscript projects the
-retained experiment tree; no claim may cite a run that is not an answered
+committed experiment tree; no claim may cite a run that is not an answered
 node in the tree. Counts are generated, never hand-typed.
 
 
@@ -116,5 +111,5 @@ node in the tree. Counts are generated, never hand-typed.
 
 Default CI builds this template's wheel and runs focused behavioral tests. Further
 hardening can add durable event replay, concurrent writers and recovery from interrupted exports. The complete suites and native/provider acceptance remain opt-in;
-see [functional CI and hardening](https://github.com/docxology/template/blob/ce983dbf5f0bb7cca7cd0f012ccb6be9e36a2775/docs/development/ci.md) for commands
+see [functional CI and hardening](../../../docs/development/ci.md) for commands
 and the evidence each lane establishes.

@@ -30,11 +30,11 @@
     "manuscript/99_references.md": "a6d570f8184ed6541499051f49e534dff5a4e400c9f4294a40cab66b32813444",
     "manuscript/AGENTS.md": "bc30062072bc38aff26c52d221702503de3a9b480d569f787286e5bc9521af7f",
     "manuscript/README.md": "3f4dfbbe2b9cb64d9c459ba7b12ec8bcef5863afc84a1b91c6262c5a3173d7d5",
-    "manuscript/config.yaml": "2feaf7c38360c766a7ea03467674cd9ab0526cb177c763ccd32ea1596878f173",
+    "manuscript/config.yaml": "cc27514e74d933c8afc5bf03fec56471b735e44c3ae9c950bafc39dcea5e1b4f",
     "manuscript/config.yaml.example": "e88aff1710ebc96df9acecaad8de6d0d1607b2bab60cca2c47ec53bde0d3f45e",
     "manuscript/preamble.md": "73e0e01e7df53451656e751624dd030c8a17f9be2e1814447cf359da7fc0797e",
     "manuscript/references.bib": "d6c63aa8ef1045e33daf99d91b804e2cc3869fd0af4d87dbae3e344e30849bc3",
-    "pyproject.toml": "4b658db5f6991e84b92a59756d10f155f6010892df6e2f974b128cbecad70171",
+    "pyproject.toml": "ae8aafc4842f9044f8515a0597d8575672e56baf5437aa401785330569afaeb8",
     "scripts/AGENTS.md": "670a0b937f5ded31b82a981b7ef5f9fcfcf9ba4c5e9c001980c6b5645c4d9dfd",
     "scripts/README.md": "34d7bc9e469c11c6a26aeaef8e55702b3bff413430b152fb3ba81c5734a23770",
     "scripts/init_tree.py": "9a4241bc9dced43b153ee34f273e78803bfb672bb35e033ddb625619d630df10",
@@ -57,11 +57,11 @@
     "tests/test_scripts_smoke.py": "4f63bd77d62d8567fe37240086059ce02e166bc30db0c29418e8e46878f95f7d",
     "tests/test_store.py": "fcf95408a83d55b3ce8277541a9a673e4fcd872dd4b7c716a09b0a79c36cf48b",
     "tests/test_tree.py": "ab1ed10b3172ee98873b125d2847bf8a0c37bb77ac50fa3ad44344d2cd9e8caa",
-    "uv.lock": "33dc54dba4b17cb898dd46fe8995bfbd0cf8e29f3864f7663bf009cb54d672aa"
+    "uv.lock": "2c56b8f96cffc5e8ccfd73e177844e1a80beca7a23ae3db66a259b7f5b9cc092"
   },
-  "infrastructure_version": "5.2.0",
+  "infrastructure_version": "5.3.0",
   "resource_dependencies": [],
   "schema_version": 2,
-  "source_commit": "5f6566160ed5787b91a20fab984d31ce1366a8ee",
+  "source_commit": "3dd13aa7c31f50c23f5b01c6db6ea01d03c2eb16",
   "source_project": "templates/template_experiment_tree"
 }
