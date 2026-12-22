@@ -9,7 +9,48 @@ describes the project-local command entry points.
 | [Tree](../../src/template_experiment_tree/tree.py) | `ExperimentNode`, `ExperimentTree`, and `NodeStatus` model the record and its states. Invalid operations raise `ExperimentTreeError`. |
 | [Store](../../src/template_experiment_tree/store.py) | `load_tree` and `save_tree` read or write a local store. `tree_from_payload` and `tree_to_payload` convert the JSON-compatible representation. The module exposes `default_store_path` and `ExperimentStoreError`. |
 | [Report](../../src/template_experiment_tree/report.py) | `summarize`, `render_markdown`, `render_variables`, and `flatten_sections` project the record into report or manuscript inputs. |
-| [Hydration](../../src/template_experiment_tree/manuscript_variables.py) | `generate_variables`, `validate_tree`, and `resolve_tokens` validate and hydrate manuscript values. The module exposes `ManuscriptVariablesError` for variable failures. |
+| [Hydration](../../src/template_experiment_tree/manuscript_variables.py) | `generate_variables`, `validate_tree`, and `resolve_tokens` write variables JSON, check tree invariants, and resolve tokens in a mapping, respectively. The module exposes `ManuscriptVariablesError` for variable failures. |
 
-The local engine uses a file-backed store. The shared Template renderer is a
-separate consumer of the manuscript inputs. [Standalone engine and rendering](../../STANDALONE.md).
+## Local store
+
+`default_store_path(project_root)` points to `output/data/experiment_tree.json`.
+Supply a retained store or run [`init_tree.py`](../../scripts/init_tree.py) in
+a new project to create the illustrative seed. Initialization exits 1 if
+the default store already exists unless `--force` is explicit. For an export
+that already has measured records, keep the retained store as an input.
+
+The [store format](../../src/template_experiment_tree/store.py) is a UTF-8
+JSON object with `schema_version: "experiment-tree-v1"` and a nonempty
+`nodes` array. Each written node has `node_id`, `title`, `parent_id`,
+`status`, `run_command`, `answer`, `outcome`, `round_number`, and `notes`.
+Entries follow tree insertion order. The loader rebuilds nodes in payload
+order, then applies answers in a second pass and checks tree invariants.
+`run_command` is recorded as text. `save_tree` creates parent directories,
+writes the target directly and returns its path.
+
+## Report and manuscript outputs
+
+- [`report.py`](../../scripts/report.py) reads the store selected by
+  `--store` and writes `experiment_record.md` and `tree_state.png` under
+  `--out-dir` (default `output/reports/`). The public scripting functions
+  `summarize`, `render_markdown`, `render_variables`, and
+  `flatten_sections` return their projections in memory.
+- `generate_variables(tree_store, output_path, *, require_answered=False)`
+  writes and returns the variables mapping, including the `exp_sections`
+  Markdown fragments. With `require_answered=True`, a store with no
+  answered nodes raises `ManuscriptVariablesError` before the write.
+  `resolve_tokens` separately resolves placeholders in top-level string
+  values of a mapping and raises `ManuscriptVariablesError` for an
+  unbacked complete token.
+- [`z_generate_manuscript_variables.py`](../../scripts/z_generate_manuscript_variables.py)
+  imports the Template SDK before processing the store. It uses the same
+  store selection and defaults `--out` to `output/data/manuscript_variables.json`.
+  Pass `--require-answered` to opt into that prerequisite. After the JSON
+  write, the SDK replaces generated Markdown, bibliography, and configuration
+  files under `output/manuscript/` using the working top-level `manuscript/`,
+  including unstaged source edits. The writer keeps unbacked tokens literally
+  and logs a warning.
+- The [standalone technical companion](../manuscript/README.md) uses a
+  separate pinned Template render of the committed `docs/manuscript/`
+  tree. See the [standalone guide](../../STANDALONE.md) for the local test
+  entry point and the distinction between the engine and the monorepo.
