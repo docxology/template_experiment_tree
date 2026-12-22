@@ -11,6 +11,34 @@ describes the project-local command entry points.
 | [Report](../../src/template_experiment_tree/report.py) | `summarize`, `render_markdown`, `render_variables`, and `flatten_sections` project the record into report or manuscript inputs. |
 | [Hydration](../../src/template_experiment_tree/manuscript_variables.py) | `generate_variables`, `validate_tree`, and `resolve_tokens` write variables JSON, check tree invariants, and resolve tokens in a mapping, respectively. The module exposes `ManuscriptVariablesError` for variable failures. |
 
+## Node lifecycle and queries
+
+[`ExperimentTree.add_node`](../../src/template_experiment_tree/tree.py)
+returns the new `ExperimentNode`. It defaults to `NodeStatus.PROVISIONAL`.
+Use a unique node ID and a distinct `run_command` string within the tree.
+Supply an existing parent ID for a child or omit it for a root. The tree
+keeps the command as recorded text.
+
+| Operation | Accepted state | Result |
+| --- | --- | --- |
+| `freeze_node(node_id)` | `provisional` | Replaces the stored node with a frozen preregistration. |
+| `record_answer(node_id, answer, outcome)` | `provisional` | Requires a nonblank answer and one of `win`, `loss`, or `dead_end`. Replaces the stored node with the answered record. |
+
+Both operations return the replacement node. An earlier reference still
+holds the old immutable node. Freeze and answer are separate transitions
+from the provisional state. Repeating either operation or recording an
+answer on a frozen node raises `ExperimentTreeError`. A frozen or answered
+node can still be the parent of a new node.
+
+Use `require(node_id)` to read the current node or raise
+`ExperimentTreeError` for an unknown ID. `nodes()`, `children(parent_id)`,
+and `by_status(status)` return lists in insertion order. `children(None)`
+lists roots and a parent with no matching children gives an empty list.
+`find_by_run_command(run_command)` matches the recorded string exactly
+and returns `None` when it finds no node. `winners_per_round()` groups
+answered wins in ascending round order and preserves insertion order
+within each round.
+
 ## Local store
 
 `default_store_path(project_root)` points to `output/data/experiment_tree.json`.
