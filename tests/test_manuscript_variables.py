@@ -8,6 +8,7 @@ from template_experiment_tree.manuscript_variables import (
     ManuscriptVariablesError,
     generate_variables,
     resolve_tokens,
+    write_resolved_manuscript_tree,
 )
 from template_experiment_tree.store import save_tree
 from template_experiment_tree.tree import ExperimentTree
@@ -47,3 +48,29 @@ def test_missing_store_fails(tmp_path):
 def test_resolve_tokens_fail_closed():
     with pytest.raises(ManuscriptVariablesError, match="no tree-derived"):
         resolve_tokens({"x": "{{NOT_A_TOKEN}}"}, {"exp_wins": 1})
+
+
+def test_resolve_tokens_unclosed_placeholder():
+    with pytest.raises(ManuscriptVariablesError, match=r"\{\{EXP_WINS"):
+        resolve_tokens({"x": "Total {{EXP_WINS"}, {"exp_wins": 1})
+
+
+def test_write_resolved_manuscript_tree(tmp_path):
+    project = tmp_path / "project"
+    (project / "manuscript").mkdir(parents=True)
+    (project / "manuscript" / "01_results.md").write_text("Answered: {{EXP_ANSWERED}}\n", encoding="utf-8")
+    (project / "manuscript" / "README.md").write_text("Docs {{NOT_RENDERED}}\n", encoding="utf-8")
+    written = write_resolved_manuscript_tree(project, {"EXP_ANSWERED": "3"})
+    assert [path.name for path in written] == ["01_results.md"]
+    rendered = project / "output" / "manuscript" / "01_results.md"
+    assert rendered.read_text(encoding="utf-8") == "Answered: 3\n"
+    assert not (project / "output" / "manuscript" / "README.md").exists()
+
+
+def test_write_resolved_manuscript_tree_fails_closed(tmp_path):
+    project = tmp_path / "project"
+    (project / "manuscript").mkdir(parents=True)
+    (project / "manuscript" / "01_results.md").write_text("Answered: {{EXP_UNKNOWN}}\n", encoding="utf-8")
+    with pytest.raises(ManuscriptVariablesError, match="no tree-derived"):
+        write_resolved_manuscript_tree(project, {"EXP_ANSWERED": "3"})
+    assert not (project / "output" / "manuscript").exists()

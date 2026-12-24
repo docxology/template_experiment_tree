@@ -43,6 +43,21 @@ def tree_to_payload(tree: ExperimentTree) -> dict[str, Any]:
     }
 
 
+def _parse_status(raw: dict[str, Any], node_id: str) -> NodeStatus:
+    raw_status = raw.get("status", NodeStatus.PROVISIONAL.value)
+    valid = {status.value for status in NodeStatus}
+    if raw_status not in valid:
+        raise ExperimentStoreError(f"node {node_id!r}: unknown status {raw_status!r}")
+    return NodeStatus(raw_status)
+
+
+def _parse_notes(raw: dict[str, Any], node_id: str) -> tuple[str, ...]:
+    raw_notes = raw.get("notes", ())
+    if not isinstance(raw_notes, (list, tuple)):
+        raise ExperimentStoreError(f"node {node_id!r}: notes must be a list")
+    return tuple(str(item) for item in raw_notes)
+
+
 def tree_from_payload(payload: Any) -> ExperimentTree:
     """Rebuild a tree from a payload, re-checking every invariant."""
     if not isinstance(payload, dict):
@@ -54,29 +69,48 @@ def tree_from_payload(payload: Any) -> ExperimentTree:
     if not isinstance(raw_nodes, list) or not raw_nodes:
         raise ExperimentStoreError("tree payload must contain a non-empty nodes list")
     tree = ExperimentTree()
+    statuses: dict[str, NodeStatus] = {}
     for raw in raw_nodes:
         if not isinstance(raw, dict):
             raise ExperimentStoreError("each node record must be an object")
+        node_id = str(raw.get("node_id", ""))
         try:
+            status = _parse_status(raw, node_id)
             node = tree.add_node(
                 node_id=str(raw["node_id"]),
                 title=str(raw["title"]),
                 run_command=str(raw["run_command"]),
                 parent_id=raw.get("parent_id"),
                 round_number=int(raw.get("round_number", 1)),
-                notes=tuple(str(item) for item in raw.get("notes", ())),
+                notes=_parse_notes(raw, node_id),
             )
-            status = raw.get("status", NodeStatus.PROVISIONAL.value)
-            if status == NodeStatus.FROZEN.value:
+            if status is NodeStatus.FROZEN:
                 tree.freeze_node(node.node_id)
+        except ExperimentStoreError:
+            raise
         except KeyError as exc:
-            raise ExperimentStoreError(f"malformed node record: missing {exc}") from exc
+            raise ExperimentStoreError(f"malformed node record for {node_id!r}: missing {exc}") from exc
+        except (TypeError, ValueError) as exc:
+            raise ExperimentStoreError(f"malformed node record for {node_id!r}: {exc}") from exc
+        statuses[node.node_id] = status
     # Answers and outcomes are restored through the public mutation API so
     # every status invariant is re-checked on load.
     for raw in raw_nodes:
-        if raw.get("status") == NodeStatus.ANSWERED.value:
-            tree.record_answer(str(raw["node_id"]), str(raw.get("answer", "")), str(raw.get("outcome")))
-    tree.validate()
+        if statuses[str(raw.get("node_id", ""))] is NodeStatus.ANSWERED:
+            node_id = str(raw["node_id"])
+            try:
+                raw_outcome = raw.get("outcome")
+                tree.record_answer(
+                    node_id,
+                    str(raw.get("answer") or ""),
+                    "" if raw_outcome is None else str(raw_outcome),
+                )
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ExperimentStoreError(f"malformed answered node {node_id!r}: {exc}") from exc
+    try:
+        tree.validate()
+    except ValueError as exc:
+        raise ExperimentStoreError(f"invalid tree payload: {exc}") from exc
     return tree
 
 

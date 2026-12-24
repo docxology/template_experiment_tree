@@ -34,8 +34,9 @@ uv run python scripts/audit/copy_exemplar.py \
 - The engine is project-local (`src/template_experiment_tree`) with no
   `infrastructure/` imports — the exemplar is standalone by construction.
 - Fork config: copy `manuscript/config.yaml.example` to `manuscript/config.yaml`.
-- Shared manuscript rendering and repository audits require the template monorepo;
-  the project-local engine and its tests run from an exported project.
+- Manuscript rendering is project-local (`scripts/z_generate_manuscript_variables.py`);
+  repository audits require the template monorepo, while the project-local engine
+  and its tests run from an exported project.
 
 ## Claim boundaries
 - The exemplar demonstrates the frozen-node discipline; it does not claim

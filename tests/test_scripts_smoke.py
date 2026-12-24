@@ -1,7 +1,6 @@
 """Subprocess smoke tests for the thin orchestrators (real execution)."""
 
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -106,22 +105,20 @@ def hydration_project(tmp_path: Path) -> Path:
 
 
 @pytest.mark.parametrize("require_answered", [False, True])
-def test_manuscript_variables_hydrates_with_sdk(hydration_project: Path, require_answered: bool) -> None:
+def test_manuscript_variables_hydrates_standalone(hydration_project: Path, require_answered: bool) -> None:
     if require_answered:
         tree = ExperimentTree()
         tree.add_node("E001", "Baseline", "python scripts/run_baseline.py")
         tree.record_answer("E001", "converged", "win")
         save_tree(tree, hydration_project / "output" / "data" / "experiment_tree.json")
-    env = os.environ.copy()
-    env["PYTHONPATH"] = str(PROJECT_ROOT.parents[2])
     result = subprocess.run(
         [
             sys.executable,
+            "-I",
             str(hydration_project / "scripts" / "z_generate_manuscript_variables.py"),
             *(["--require-answered"] if require_answered else []),
         ],
         cwd=hydration_project,
-        env=env,
         capture_output=True,
         text=True,
         timeout=120,
@@ -135,24 +132,23 @@ def test_manuscript_variables_hydrates_with_sdk(hydration_project: Path, require
     assert "wrote " in result.stdout
 
 
-def test_manuscript_variables_fails_without_sdk(hydration_project: Path) -> None:
+def test_manuscript_variables_unbacked_token_fails_closed(hydration_project: Path) -> None:
+    (hydration_project / "manuscript" / "01_results.md").write_text("Answered: {{EXP_UNBACKED}}\n", encoding="utf-8")
     result = subprocess.run(
         [
             sys.executable,
             "-I",
-            "-S",
             str(hydration_project / "scripts" / "z_generate_manuscript_variables.py"),
         ],
         cwd=hydration_project,
         capture_output=True,
         text=True,
-        timeout=60,
+        timeout=120,
         check=False,
     )
-    assert result.returncode != 0
-    assert "ModuleNotFoundError: No module named 'infrastructure'" in result.stderr
-    assert "wrote " not in result.stdout
-    assert not (hydration_project / "output" / "data" / "manuscript_variables.json").exists()
+    assert result.returncode == 1
+    assert "FAILED" in result.stdout
+    assert "no tree-derived variable backing" in result.stdout
     assert not (hydration_project / "output" / "manuscript").exists()
 
 

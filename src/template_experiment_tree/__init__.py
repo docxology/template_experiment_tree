@@ -13,6 +13,7 @@ from template_experiment_tree.manuscript_variables import (
     generate_variables,
     resolve_tokens,
     validate_tree,
+    write_resolved_manuscript_tree,
 )
 from template_experiment_tree.report import (
     flatten_sections,
@@ -54,4 +55,5 @@ __all__ = [
     "tree_from_payload",
     "tree_to_payload",
     "validate_tree",
+    "write_resolved_manuscript_tree",
 ]

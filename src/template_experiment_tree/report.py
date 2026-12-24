@@ -159,7 +159,9 @@ def resolve_token_map(tokens: Mapping[str, Any], variables: Mapping[str, Any]) -
             for token, replacement in variables.items():
                 out = out.replace("{{" + token.upper() + "}}", str(replacement))
             if "{{" in out:
-                unknown = out[out.index("{{") : out.index("}}", out.index("{{")) + 2]
+                start = out.index("{{")
+                end = out.find("}}", start + 2)
+                unknown = out[start:] if end == -1 else out[start : end + 2]
                 raise KeyError(f"manuscript token {unknown} has no tree-derived variable backing")
             resolved[key] = out
         else:

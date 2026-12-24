@@ -1,6 +1,7 @@
 """Store round-trip and negative-control tests (real files, no mocks)."""
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -72,3 +73,40 @@ def test_malformed_node_record_raises():
 def test_store_payload_json_serializable_round_trip():
     payload = tree_to_payload(make_tree())
     assert json.loads(json.dumps(payload)) == payload
+
+
+def test_committed_store_exists_and_validates():
+    project_root = Path(__file__).resolve().parent.parent
+    tree = load_tree(default_store_path(project_root))
+    tree.validate()
+    assert tree.nodes()
+    assert [node.node_id for node in tree.nodes()][:3] == ["E001", "E002", "E003"]
+
+
+def test_unknown_status_is_rejected():
+    payload = {
+        "schema_version": "experiment-tree-v1",
+        "nodes": [{"node_id": "A", "title": "T", "run_command": "cmd", "status": "bogus"}],
+    }
+    with pytest.raises(ExperimentStoreError, match="unknown status"):
+        tree_from_payload(payload)
+
+
+def test_malformed_round_number_raises_store_error():
+    payload = {
+        "schema_version": "experiment-tree-v1",
+        "nodes": [{"node_id": "A", "title": "T", "run_command": "cmd", "round_number": "abc"}],
+    }
+    with pytest.raises(ExperimentStoreError, match="malformed node record"):
+        tree_from_payload(payload)
+
+
+def test_malformed_answered_record_raises_store_error():
+    payload = {
+        "schema_version": "experiment-tree-v1",
+        "nodes": [
+            {"node_id": "A", "title": "T", "run_command": "cmd", "status": "answered", "answer": "ok", "outcome": "bogus"}
+        ],
+    }
+    with pytest.raises(ExperimentStoreError, match="malformed answered node"):
+        tree_from_payload(payload)
