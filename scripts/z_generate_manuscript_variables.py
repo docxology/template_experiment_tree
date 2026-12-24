@@ -14,10 +14,12 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
-sys.path.insert(0, str(Path(__file__).resolve().parents[4]))  # repo root (for `infrastructure`)
 
-from infrastructure.rendering import write_resolved_manuscript_tree  # noqa: E402
-from template_experiment_tree import ManuscriptVariablesError, generate_variables  # noqa: E402
+from template_experiment_tree import (  # noqa: E402
+    ManuscriptVariablesError,
+    generate_variables,
+    write_resolved_manuscript_tree,
+)
 from template_experiment_tree.store import default_store_path  # noqa: E402
 
 
@@ -32,18 +34,19 @@ def main(argv: list[str] | None = None) -> int:
     out = Path(args.out) if args.out else PROJECT_ROOT / "output" / "data" / "manuscript_variables.json"
     try:
         variables = generate_variables(store, out, require_answered=args.require_answered)
+        flat: dict[str, str] = {}
+        for key, value in variables.items():
+            if key == "exp_sections" and isinstance(value, dict):
+                for section_name, section_text in value.items():
+                    flat["EXP_SECTIONS_" + section_name.upper()] = str(section_text)
+            else:
+                flat[key.upper()] = value if isinstance(value, str) else json.dumps(value)
+        written = write_resolved_manuscript_tree(PROJECT_ROOT, flat)
     except ManuscriptVariablesError as exc:
         print(f"FAILED: {exc}")
         return 1
-    flat: dict[str, str] = {}
-    for key, value in variables.items():
-        if key == "exp_sections" and isinstance(value, dict):
-            for section_name, section_text in value.items():
-                flat["EXP_SECTIONS_" + section_name.upper()] = str(section_text)
-        else:
-            flat[key.upper()] = value if isinstance(value, str) else json.dumps(value)
-    write_resolved_manuscript_tree(PROJECT_ROOT, flat)
     print(f"wrote {out} ({len(variables)} variables)")
+    print(f"rendered {len(written)} manuscript sections")
     print(json.dumps({k: v for k, v in variables.items() if not isinstance(v, dict)}, indent=2))
     return 0
 

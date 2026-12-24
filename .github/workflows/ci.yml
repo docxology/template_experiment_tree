@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: false
+      - name: Install Python 3.14
+        run: uv python install 3.14
+      - name: Sync locked environment
+        run: uv sync --locked --extra dev
+      - name: Run tests with coverage
+        run: uv run --locked pytest tests/ --cov=src --cov-fail-under=90
+      - name: Build wheel
+        run: uv build

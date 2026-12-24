@@ -63,3 +63,11 @@ def test_resolve_token_map_happy_and_fail_closed():
     assert resolved["wins"] == "Total wins: 1"
     with pytest.raises(KeyError, match="no tree-derived variable backing"):
         resolve_token_map({"bogus": "{{NO_SUCH_TOKEN}}"}, variables)
+
+
+def test_resolve_token_map_unclosed_placeholder_raises_key_error():
+    variables = render_variables(make_tree())
+    with pytest.raises(KeyError, match=r"\{\{EXP_WINS"):
+        resolve_token_map({"broken": "Total {{EXP_WINS"}, variables)
+    with pytest.raises(KeyError, match=r"\{\{EXP_LOSSES"):
+        resolve_token_map({"broken": "Total {{EXP_WINS}} and {{EXP_LOSSES"}, variables)
