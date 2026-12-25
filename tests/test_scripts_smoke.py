@@ -152,6 +152,29 @@ def test_manuscript_variables_unbacked_token_fails_closed(hydration_project: Pat
     assert not (hydration_project / "output" / "manuscript").exists()
 
 
+def test_manuscript_variables_hydrates_answer_with_braces(hydration_project: Path) -> None:
+    tree = ExperimentTree()
+    tree.add_node("E001", "Baseline", "python scripts/run_baseline.py")
+    tree.record_answer("E001", "literal {{ brace in answer", "win")
+    save_tree(tree, hydration_project / "output" / "data" / "experiment_tree.json")
+    (hydration_project / "manuscript" / "01_results.md").write_text("{{EXP_SECTIONS_RESULTS}}\n", encoding="utf-8")
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            str(hydration_project / "scripts" / "z_generate_manuscript_variables.py"),
+        ],
+        cwd=hydration_project,
+        capture_output=True,
+        text=True,
+        timeout=120,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr or result.stdout
+    resolved = (hydration_project / "output" / "manuscript" / "01_results.md").read_text(encoding="utf-8")
+    assert "literal {{ brace in answer" in resolved
+
+
 def test_report_render(tmp_path, script_project):
     initial = run(script_project, "init_tree.py")
     assert initial.returncode == 0, initial.stderr

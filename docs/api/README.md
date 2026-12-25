@@ -53,8 +53,11 @@ JSON object with `schema_version: "experiment-tree-v1"` and a nonempty
 `status`, `run_command`, `answer`, `outcome`, `round_number`, and `notes`.
 Entries follow tree insertion order. The loader rebuilds nodes in payload
 order, then applies answers in a second pass and checks tree invariants.
-`run_command` is recorded as text. `save_tree` creates parent directories,
-writes the target directly and returns its path.
+`node_id`, `title`, and `run_command` must be strings; `round_number` must be
+a non-boolean integer; and `answer`/`outcome` are accepted only on answered
+nodes. Malformed records, invalid JSON, and non-UTF-8 or unreadable files
+raise `ExperimentStoreError`. `save_tree` creates parent directories, writes
+the target directly and returns its path.
 
 ## Report and manuscript outputs
 
@@ -68,16 +71,17 @@ writes the target directly and returns its path.
   Markdown fragments. With `require_answered=True`, a store with no
   answered nodes raises `ManuscriptVariablesError` before the write.
   `resolve_tokens` separately resolves placeholders in top-level string
-  values of a mapping and raises `ManuscriptVariablesError` for an
-  unbacked complete token.
+  values of a mapping and raises `ManuscriptVariablesError` for an unbacked
+  complete token or an unclosed `{{` placeholder. Placeholders are resolved
+  in a single pass over the template, so literal `{{` inside a replacement
+  value is preserved.
 - [`z_generate_manuscript_variables.py`](../../scripts/z_generate_manuscript_variables.py)
-  imports the Template SDK before processing the store. It uses the same
-  store selection and defaults `--out` to `output/data/manuscript_variables.json`.
-  Pass `--require-answered` to opt into that prerequisite. After the JSON
-  write, the SDK replaces generated Markdown, bibliography, and configuration
-  files under `output/manuscript/` using the working top-level `manuscript/`,
-  including unstaged source edits. The writer keeps unbacked tokens literally
-  and logs a warning.
+  imports only the project-local `template_experiment_tree` package. It
+  writes `output/data/manuscript_variables.json`, then resolves the
+  `manuscript/*.md` sections (excluding `README.md` and `AGENTS.md`) into
+  `output/manuscript/`. Pass `--require-answered` to fail before the write
+  when the tree has no answered nodes. Any unbacked or malformed token exits
+  with status 1 and leaves `output/manuscript/` uncreated.
 - The [standalone technical companion](../manuscript/README.md) uses a
   separate pinned Template render of the committed `docs/manuscript/`
   tree. See the [standalone guide](../../STANDALONE.md) for the local test
