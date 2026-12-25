@@ -55,6 +55,19 @@ def test_resolve_tokens_unclosed_placeholder():
         resolve_tokens({"x": "Total {{EXP_WINS"}, {"exp_wins": 1})
 
 
+def test_resolve_tokens_allows_braces_in_recorded_answer():
+    tree = ExperimentTree()
+    tree.add_node("A", "T", "cmd")
+    tree.record_answer("A", "literal {{ brace in answer", "win")
+    from template_experiment_tree.report import flatten_sections
+
+    resolved = resolve_tokens(
+        {"x": "Results: {{EXP_SECTIONS_RESULTS}}"},
+        {"EXP_SECTIONS_RESULTS": flatten_sections(tree)["results"]},
+    )
+    assert "literal {{ brace in answer" in resolved["x"]
+
+
 def test_write_resolved_manuscript_tree(tmp_path):
     project = tmp_path / "project"
     (project / "manuscript").mkdir(parents=True)

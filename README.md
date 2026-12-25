@@ -19,22 +19,22 @@ tree state.
 
 ## Quick start
 
-From the prepared monorepo root, report the retained illustrative tree without
-initializing or answering another experiment:
+This repository is standalone: the engine lives in
+`src/template_experiment_tree/` and the commands run from the repository
+root. Set up the locked environment, then report the retained illustrative
+tree without initializing or answering another experiment:
 
 ```bash
-uv run --no-sync --offline --project projects/templates/template_experiment_tree \
-  python projects/templates/template_experiment_tree/scripts/report.py
-uv run --no-sync --offline --project projects/templates/template_experiment_tree \
-  python projects/templates/template_experiment_tree/scripts/z_generate_manuscript_variables.py
+uv sync --locked --extra dev
+uv run --locked python scripts/report.py
+uv run --locked python scripts/z_generate_manuscript_variables.py
 ```
 
-Prepare the own environment using the [shared run surface](../../README.md#run-surface)
-or the standalone guide before running these commands. `init_tree.py` belongs
-to a deliberately new empty fork, not a refresh of an existing frozen store.
-Record an answer only from an actual measured experiment; never copy a literal
-negative-result command as evidence. The bundled tree demonstrates the record
-mechanics, not new empirical findings.
+See [STANDALONE.md](STANDALONE.md) for the standalone setup and clean-copy
+notes. `init_tree.py` belongs to a deliberately new empty fork, not a refresh
+of an existing frozen store. Record an answer only from an actual measured
+experiment; never copy a literal negative-result command as evidence. The
+bundled tree demonstrates the record mechanics, not new empirical findings.
 
 ## When to use this template
 
@@ -49,17 +49,26 @@ preregistration document; choose this when the record is the paper.
 
 Configuration lives in `manuscript/config.yaml` (single source of truth for
 publication metadata and render settings; `config.yaml.example` is the fork
-template). Validate with stage 04: `uv run python scripts/pipeline/stage_04_validate.py --project templates/template_experiment_tree` — outputs under
-`output/` are regenerable and never hand-edited. Tests: `uv run pytest
-projects/templates/template_experiment_tree/tests --cov=projects/templates/template_experiment_tree/src --cov-fail-under=90`.
+template). Validate from the repository root:
+
+```bash
+uv run --locked pytest tests/ --cov=src --cov-fail-under=90
+```
+
+Outputs under `output/` are regenerable and never hand-edited. In the
+template monorepo, `uv run python scripts/pipeline/stage_04_validate.py
+--project templates/template_experiment_tree` runs the additional bundled
+validation; that script is not part of this standalone checkout.
 
 ## Template integrity and forking
 
-This is a canonical public exemplar of the template monorepo: run it via the
-template monorepo (`uv run python scripts/...` from the repo root as shown
-above) or fork it standalone (see `STANDALONE.md`; the clean-copy command is in
-`STANDALONE.md`). Keep tree nodes frozen — template integrity means answered
-nodes never change, in this repo or in a fork.
+[`docxology/template`](https://github.com/docxology/template) also publishes
+this project as the bundled template
+`projects/templates/template_experiment_tree`. In that monorepo, run it from
+the monorepo root; in this standalone checkout use the commands above. To
+fork it standalone, follow the clean-copy notes in
+[STANDALONE.md](STANDALONE.md). Keep tree nodes frozen — template integrity
+means answered nodes never change, in this repo or in a fork.
 
 ## Publication and rendering
 
@@ -109,7 +118,9 @@ node in the tree. Counts are generated, never hand-typed.
 
 ## Optional hardening
 
-Default CI builds this template's wheel and runs focused behavioral tests. Further
-hardening can add durable event replay, concurrent writers and recovery from interrupted exports. The complete suites and native/provider acceptance remain opt-in;
-see [functional CI and hardening](../../../docs/development/ci.md) for commands
-and the evidence each lane establishes.
+Default CI builds this template's wheel and runs focused behavioral tests (see
+`.github/workflows/ci.yml`). Further hardening can add durable event replay,
+concurrent writers and recovery from interrupted exports. The complete suites
+and native/provider acceptance remain opt-in; the template monorepo's
+`docs/development/ci.md` documents those additional lanes, and is not part of
+this standalone checkout.

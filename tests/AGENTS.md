@@ -12,6 +12,8 @@ are documented in [`../README.md`](../README.md#configuration-and-validation).
 | `test_report.py` | `summarize` counts, `render_markdown` sections (including empty-tree), `render_variables`, `flatten_sections`, fail-closed `resolve_token_map`. |
 | `test_manuscript_variables.py` | `generate_variables` JSON output, `require_answered` fail-closed, missing store, `resolve_tokens` negative control. |
 | `test_scripts_smoke.py` | Real `subprocess.run` against every script in `scripts/` (init, record, report, hydration). |
+| `test_claim_ledger.py` | Advisory ledger parses and every evidence path exists. |
+| `test_manifests.py` | Publication/export manifest hashes match the checkout and cover tracked files. |
 | `conftest.py` | Puts `src/` on `sys.path` for pytest imports. |
 
 ## Conventions

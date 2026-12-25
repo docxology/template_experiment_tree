@@ -146,24 +146,40 @@ def _section_dead_ends(tree: ExperimentTree) -> str:
     return "\n".join(f"- {node.node_id}: {node.answer}" for node in dead)
 
 
+def _resolve_text(text: str, lookup: Mapping[str, Any]) -> str:
+    parts: list[str] = []
+    position = 0
+    while True:
+        start = text.find("{{", position)
+        if start == -1:
+            parts.append(text[position:])
+            break
+        parts.append(text[position:start])
+        end = text.find("}}", start + 2)
+        if end == -1:
+            unknown = text[start:]
+            raise KeyError(f"manuscript token {unknown} has no tree-derived variable backing")
+        token = text[start : end + 2]
+        key = text[start + 2 : end].upper()
+        if key not in lookup:
+            raise KeyError(f"manuscript token {token} has no tree-derived variable backing")
+        parts.append(str(lookup[key]))
+        position = end + 2
+    return "".join(parts)
+
+
 def resolve_token_map(tokens: Mapping[str, Any], variables: Mapping[str, Any]) -> dict[str, Any]:
     """Resolve ``{{TOKEN}}`` placeholders in mapping values from tree variables.
+
+    Placeholders are resolved in a single pass over the original template, so
+    literal ``{{`` inside a replacement value is preserved rather than
+    misread as an unbacked manuscript token.
 
     Raises:
         KeyError: If a token has no tree-derived backing (fail closed).
     """
+    lookup = {str(token).upper(): replacement for token, replacement in variables.items()}
     resolved: dict[str, Any] = {}
     for key, value in tokens.items():
-        if isinstance(value, str):
-            out = value
-            for token, replacement in variables.items():
-                out = out.replace("{{" + token.upper() + "}}", str(replacement))
-            if "{{" in out:
-                start = out.index("{{")
-                end = out.find("}}", start + 2)
-                unknown = out[start:] if end == -1 else out[start : end + 2]
-                raise KeyError(f"manuscript token {unknown} has no tree-derived variable backing")
-            resolved[key] = out
-        else:
-            resolved[key] = value
+        resolved[key] = _resolve_text(value, lookup) if isinstance(value, str) else value
     return resolved

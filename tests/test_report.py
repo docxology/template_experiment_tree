@@ -71,3 +71,12 @@ def test_resolve_token_map_unclosed_placeholder_raises_key_error():
         resolve_token_map({"broken": "Total {{EXP_WINS"}, variables)
     with pytest.raises(KeyError, match=r"\{\{EXP_LOSSES"):
         resolve_token_map({"broken": "Total {{EXP_WINS}} and {{EXP_LOSSES"}, variables)
+
+
+def test_resolve_token_map_allows_braces_inside_replacement_values():
+    variables = render_variables(make_tree())
+    variables["exp_note"] = "answer contains literal {{ braces"
+    resolved = resolve_token_map({"note": "Note: {{EXP_NOTE}}"}, variables)
+    assert resolved["note"] == "Note: answer contains literal {{ braces"
+    with pytest.raises(KeyError, match="NO_SUCH_TOKEN"):
+        resolve_token_map({"note": "{{EXP_NOTE}} and {{NO_SUCH_TOKEN}}"}, variables)

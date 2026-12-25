@@ -1,1 +1,301 @@
-{"destination":{"branch":"main","repository":"https://github.com/docxology/template_experiment_tree"},"files":{".agents/AGENTS.md":{"mode":420,"sha256":"fb9b8183012741ce9b13d0837d852a69bd14bb2df6e6c25fa6cf79561a20a080"},".agents/README.md":{"mode":420,"sha256":"3c485ae62d915505b80cf10347a0859d3523dc50565e7519cba7203267696024"},".agents/skills/AGENTS.md":{"mode":420,"sha256":"348eda363ea36b0459cd38adbb0e77d5886e8b01d45f3fe834079f99697ba245"},".agents/skills/README.md":{"mode":420,"sha256":"515e2c0ba32abc0185b65af576a099a67239efef0f8be91d6a37434da4e3c174"},".agents/skills/template-experiment-tree/AGENTS.md":{"mode":420,"sha256":"546490366bcc8f68e940552f58eee31a7abad7bd5a99976d7d526c0b82740eb6"},".agents/skills/template-experiment-tree/README.md":{"mode":420,"sha256":"ffa25397cb9f81d4181a53049391d012fba9ff4ac761427ac26111de67bb840a"},".agents/skills/template-experiment-tree/SKILL.md":{"mode":420,"sha256":"01fa89c06f7dea75082e139df113331db16c2755f7b1012a5461ee19e47a5d33"},".gitignore":{"mode":420,"sha256":"c2b0ac921b883e548ad99018cbee66e7a934c1cc432c14acb27598096aedc801"},".template-export.json":{"mode":420,"sha256":"f3fc8bb1677c467961baf94ced0f601ed9d6104a9e26afa0f8ade809fec93f49"},".zenodo.json":{"mode":420,"sha256":"38ee95a56cb8f7a456a6bdb4cd908f80e5051c43ab507f16035dc05c59e4957a"},"AGENTS.md":{"mode":420,"sha256":"41ba61d08ebd39ee9594ba8210b229eb40c33b2d809f7726bd417aa3e86a8fad"},"CITATION.cff":{"mode":420,"sha256":"7eea6c57cb72507972b97e237119ce83b7209e7df41b56777ce8929290b795b3"},"LICENSE":{"mode":420,"sha256":"72f87c6cb562ffc6f870dc124d86b45ee0df5460e83fe8443d8e2ae65777e978"},"README.md":{"mode":420,"sha256":"a4c593b461675c80de0b5624904c4407c4a251ca771e88ec01088fffee34e44e"},"STANDALONE.md":{"mode":420,"sha256":"1a663a3fd50473035e4520f75f9290b8bb0ea87cff08a283b46ebd00ce9106ed"},"TODO.md":{"mode":420,"sha256":"a85e725175dd682a997254c6b40a0285f5002ce8fb925ab8ecb405a67aec299f"},"codemeta.json":{"mode":420,"sha256":"74c75b8312f7af33e2db84094be36e44203646aa838b1b2a13250f4374c94992"},"data/AGENTS.md":{"mode":420,"sha256":"26667934d441d47ab36409dd451896d90d889a43c20a8c7099944a3df469260d"},"data/README.md":{"mode":420,"sha256":"94b4c432d4704b6c71143332884a596266cc0b3c788771c4949b1875c9acb4b1"},"data/claim_ledger.yaml":{"mode":420,"sha256":"330427a980eca3ad4af973ea178b51e74573273f7271946dde484baa4a6f1e08"},"domain_profile.yaml":{"mode":420,"sha256":"119ae7240188358d8ab556c138a4e251670c6bbbfb1b6fd25c2f86b1f44ec4aa"},"experiment_plan.yaml":{"mode":420,"sha256":"78864d64eb788e0708e3dce9868fbb392c47b5dd33172fd2ccbaf9075295ff6d"},"manuscript/00_abstract.md":{"mode":420,"sha256":"ce5bdd528ee3d55f18b536ff98935a734d0712882eeb0f659c44db995fd396ea"},"manuscript/01_introduction.md":{"mode":420,"sha256":"6b3e8b9afa2766c1746cd0fb285798bda438234451f25670317b0f00a6a214cc"},"manuscript/02_methodology.md":{"mode":420,"sha256":"c2a9f7f503f5aefb2f4f9968d25c6988cb812db347c492a059298e4c66ef9cf4"},"manuscript/03_results.md":{"mode":420,"sha256":"859d63c3ba6c3462f0c698b864e1413aede3efdbefff038a887a63dd3ce7a003"},"manuscript/04_discussion.md":{"mode":420,"sha256":"77624bade97a106f8020767d06027e01792233ad62f1d071bb9514c924489232"},"manuscript/99_references.md":{"mode":420,"sha256":"a6d570f8184ed6541499051f49e534dff5a4e400c9f4294a40cab66b32813444"},"manuscript/AGENTS.md":{"mode":420,"sha256":"bc30062072bc38aff26c52d221702503de3a9b480d569f787286e5bc9521af7f"},"manuscript/README.md":{"mode":420,"sha256":"3f4dfbbe2b9cb64d9c459ba7b12ec8bcef5863afc84a1b91c6262c5a3173d7d5"},"manuscript/config.yaml":{"mode":420,"sha256":"cc27514e74d933c8afc5bf03fec56471b735e44c3ae9c950bafc39dcea5e1b4f"},"manuscript/config.yaml.example":{"mode":420,"sha256":"e88aff1710ebc96df9acecaad8de6d0d1607b2bab60cca2c47ec53bde0d3f45e"},"manuscript/preamble.md":{"mode":420,"sha256":"73e0e01e7df53451656e751624dd030c8a17f9be2e1814447cf359da7fc0797e"},"manuscript/references.bib":{"mode":420,"sha256":"d6c63aa8ef1045e33daf99d91b804e2cc3869fd0af4d87dbae3e344e30849bc3"},"pyproject.toml":{"mode":420,"sha256":"ae8aafc4842f9044f8515a0597d8575672e56baf5437aa401785330569afaeb8"},"scripts/AGENTS.md":{"mode":420,"sha256":"670a0b937f5ded31b82a981b7ef5f9fcfcf9ba4c5e9c001980c6b5645c4d9dfd"},"scripts/README.md":{"mode":420,"sha256":"34d7bc9e469c11c6a26aeaef8e55702b3bff413430b152fb3ba81c5734a23770"},"scripts/init_tree.py":{"mode":493,"sha256":"9a4241bc9dced43b153ee34f273e78803bfb672bb35e033ddb625619d630df10"},"scripts/record_experiment.py":{"mode":493,"sha256":"a9b817864719b0a09588501b9b1383eaedf8b889c9b673d9a7011ec288056ab2"},"scripts/report.py":{"mode":493,"sha256":"1e40f318b4d0f97cb887792be35a02d8a5c6ee9740671eeccfc90cc2c1e47c44"},"scripts/z_generate_manuscript_variables.py":{"mode":493,"sha256":"ada4ffa6fae2432bce0e1e4f7841ed64933ad230c06bd272efb48e41087f66cc"},"src/AGENTS.md":{"mode":420,"sha256":"9a5fc7f7b592df35fee38dd219d7c4cd59f0a58ca825017712784d3e8857ee29"},"src/README.md":{"mode":420,"sha256":"c3e45c0dd10546ec3b00e8f5ab4aa1073f8ce4813bf8b36847e9d9c5e1e1df40"},"src/__init__.py":{"mode":420,"sha256":"0ccad92cce5bb142c8444d23d1e6858fcac08d877002de7b1b59a66a940e6b9b"},"src/template_experiment_tree/__init__.py":{"mode":420,"sha256":"bff543a8f7214a89483d7dbc8080eabdf36ef74671631046e67389f2623ba2b6"},"src/template_experiment_tree/manuscript_variables.py":{"mode":420,"sha256":"273d987f40906b714f79e10b7725f79f39a50eec4e45f02720d3d7d2d5c3c7d7"},"src/template_experiment_tree/report.py":{"mode":420,"sha256":"e82be8399804ca7f5f1285d066a2474e12394978d49cecef2fa8b3296d5bdd19"},"src/template_experiment_tree/store.py":{"mode":420,"sha256":"4a7844d66c2c308110bf2d13553fed557e6611671abc2515d8c36c90b0843d15"},"src/template_experiment_tree/tree.py":{"mode":420,"sha256":"1c25e87aa0301564795c00293ab019e9df2da87759519901f5ae192946a48e93"},"tests/AGENTS.md":{"mode":420,"sha256":"ef2d4b9cbd1b99e27b9c002e0109a0438b3a8a4cda12acf9a0141e4266a1a883"},"tests/README.md":{"mode":420,"sha256":"73e36abebda81881e1bdbfca6daf5b0dde88b4ef1db339e57cb04c62ae90473b"},"tests/conftest.py":{"mode":420,"sha256":"a0fb655aa144893ab847afde1325bcd3464eab550325e05dcf320cc0311bf7e8"},"tests/test_manuscript_variables.py":{"mode":420,"sha256":"08543c0aeeb5712719fba4ae5f8d3520fe449a402a31230268e8fef49417c52a"},"tests/test_report.py":{"mode":420,"sha256":"7cf55255129f8b7b4ca20a3ff8e7d866f5a015b487b825599b7ec9d7bff12c7b"},"tests/test_scripts_smoke.py":{"mode":420,"sha256":"4f63bd77d62d8567fe37240086059ce02e166bc30db0c29418e8e46878f95f7d"},"tests/test_store.py":{"mode":420,"sha256":"fcf95408a83d55b3ce8277541a9a673e4fcd872dd4b7c716a09b0a79c36cf48b"},"tests/test_tree.py":{"mode":420,"sha256":"ab1ed10b3172ee98873b125d2847bf8a0c37bb77ac50fa3ad44344d2cd9e8caa"},"uv.lock":{"mode":420,"sha256":"2c56b8f96cffc5e8ccfd73e177844e1a80beca7a23ae3db66a259b7f5b9cc092"}},"schema_version":"template-publication-tree/1"}
+{
+  "destination": {
+    "branch": "main",
+    "repository": "https://github.com/docxology/template_experiment_tree"
+  },
+  "files": {
+    ".agents/AGENTS.md": {
+      "mode": 420,
+      "sha256": "fb9b8183012741ce9b13d0837d852a69bd14bb2df6e6c25fa6cf79561a20a080"
+    },
+    ".agents/README.md": {
+      "mode": 420,
+      "sha256": "3c485ae62d915505b80cf10347a0859d3523dc50565e7519cba7203267696024"
+    },
+    ".agents/skills/AGENTS.md": {
+      "mode": 420,
+      "sha256": "348eda363ea36b0459cd38adbb0e77d5886e8b01d45f3fe834079f99697ba245"
+    },
+    ".agents/skills/README.md": {
+      "mode": 420,
+      "sha256": "515e2c0ba32abc0185b65af576a099a67239efef0f8be91d6a37434da4e3c174"
+    },
+    ".agents/skills/template-experiment-tree/AGENTS.md": {
+      "mode": 420,
+      "sha256": "546490366bcc8f68e940552f58eee31a7abad7bd5a99976d7d526c0b82740eb6"
+    },
+    ".agents/skills/template-experiment-tree/README.md": {
+      "mode": 420,
+      "sha256": "ffa25397cb9f81d4181a53049391d012fba9ff4ac761427ac26111de67bb840a"
+    },
+    ".agents/skills/template-experiment-tree/SKILL.md": {
+      "mode": 420,
+      "sha256": "01fa89c06f7dea75082e139df113331db16c2755f7b1012a5461ee19e47a5d33"
+    },
+    ".github/workflows/ci.yml": {
+      "mode": 420,
+      "sha256": "813f9eacfb3cbec98005165d242fdf5223fefa6bbe27ee7edf2c3a9237a121af"
+    },
+    ".gitignore": {
+      "mode": 420,
+      "sha256": "c2b0ac921b883e548ad99018cbee66e7a934c1cc432c14acb27598096aedc801"
+    },
+    ".template-export.json": {
+      "mode": 420,
+      "sha256": "054042f99d3bee450560ea72bba0acb96d0971f95666b5213202356e356488cd"
+    },
+    ".zenodo.json": {
+      "mode": 420,
+      "sha256": "38ee95a56cb8f7a456a6bdb4cd908f80e5051c43ab507f16035dc05c59e4957a"
+    },
+    "AGENTS.md": {
+      "mode": 420,
+      "sha256": "41ba61d08ebd39ee9594ba8210b229eb40c33b2d809f7726bd417aa3e86a8fad"
+    },
+    "CITATION.cff": {
+      "mode": 420,
+      "sha256": "7eea6c57cb72507972b97e237119ce83b7209e7df41b56777ce8929290b795b3"
+    },
+    "LICENSE": {
+      "mode": 420,
+      "sha256": "72f87c6cb562ffc6f870dc124d86b45ee0df5460e83fe8443d8e2ae65777e978"
+    },
+    "README.md": {
+      "mode": 420,
+      "sha256": "0681b06365cfea81f14dc78abbe122fa563a4a992152bfba95c04d34fc7b9115"
+    },
+    "STANDALONE.md": {
+      "mode": 420,
+      "sha256": "8de674b437f89669b51a628136dfed54aca2e4418105a9d8fa8c47abeadcee26"
+    },
+    "TODO.md": {
+      "mode": 420,
+      "sha256": "a85e725175dd682a997254c6b40a0285f5002ce8fb925ab8ecb405a67aec299f"
+    },
+    "codemeta.json": {
+      "mode": 420,
+      "sha256": "74c75b8312f7af33e2db84094be36e44203646aa838b1b2a13250f4374c94992"
+    },
+    "data/AGENTS.md": {
+      "mode": 420,
+      "sha256": "7f03a8ab5f59f97a39acb6d3d6fd25d7b6c4b212defb06d78ba36a15ff1c9e4f"
+    },
+    "data/README.md": {
+      "mode": 420,
+      "sha256": "c9304868aceab90269a45c7c0adc0e1213bc306120b333e820e52cd0abf822bd"
+    },
+    "data/claim_ledger.yaml": {
+      "mode": 420,
+      "sha256": "faecd2426459b1fa4fa6aec65ef60f6183a9669aee90cf1af36fd09d60df8c76"
+    },
+    "docs/AGENTS.md": {
+      "mode": 420,
+      "sha256": "cf713d3c97813f7f23dd5450098eed4b3db456a7c453ac09c633ebda6cc9c416"
+    },
+    "docs/README.md": {
+      "mode": 420,
+      "sha256": "df390ad213808d61d7261267df39a300bf8ad37dba9ab25a3381353a09f92bec"
+    },
+    "docs/api/AGENTS.md": {
+      "mode": 420,
+      "sha256": "c047c1d8f0ae66db0602043f5f518b14fd3b3601d43f9ef92275abb958232545"
+    },
+    "docs/api/README.md": {
+      "mode": 420,
+      "sha256": "9071fec6ce7d11bcd54c726fdd9fd20116933e7645759fafe012749f342d4024"
+    },
+    "docs/manuscript/00_abstract.md": {
+      "mode": 420,
+      "sha256": "894654d645325e1a5c56301aefa2bee972a26e958069077278a596d37cf9f7f2"
+    },
+    "docs/manuscript/01_record.md": {
+      "mode": 420,
+      "sha256": "331026fa14ef6a2a8accb7f56f42f7503e101d380246668a20f9bb008ecc4b40"
+    },
+    "docs/manuscript/02_projection.md": {
+      "mode": 420,
+      "sha256": "cb5a486dd49b0d38a8d05aa742556c3c1c8b7d6b4c4cc589c25de56483c707aa"
+    },
+    "docs/manuscript/99_references.md": {
+      "mode": 420,
+      "sha256": "c7062291ea23f16855ddfba04c0468d1b2e63b83c5a45d39b2d5154ec17db2c7"
+    },
+    "docs/manuscript/AGENTS.md": {
+      "mode": 420,
+      "sha256": "4fbf044619f47e250ee0180ed989d0cb6207aece9aaa88d82461f4655ee51f19"
+    },
+    "docs/manuscript/README.md": {
+      "mode": 420,
+      "sha256": "f8031c9b23180da73f4764432004443b45e09d9cacb4b1e19bcdd05f08f4fe73"
+    },
+    "docs/manuscript/config.yaml": {
+      "mode": 420,
+      "sha256": "8da5815323d65715b902856a9d44a634a7f36e38f68f5d93c95ae4f917403e84"
+    },
+    "domain_profile.yaml": {
+      "mode": 420,
+      "sha256": "119ae7240188358d8ab556c138a4e251670c6bbbfb1b6fd25c2f86b1f44ec4aa"
+    },
+    "experiment_plan.yaml": {
+      "mode": 420,
+      "sha256": "78864d64eb788e0708e3dce9868fbb392c47b5dd33172fd2ccbaf9075295ff6d"
+    },
+    "manuscript/00_abstract.md": {
+      "mode": 420,
+      "sha256": "ce5bdd528ee3d55f18b536ff98935a734d0712882eeb0f659c44db995fd396ea"
+    },
+    "manuscript/01_introduction.md": {
+      "mode": 420,
+      "sha256": "6b3e8b9afa2766c1746cd0fb285798bda438234451f25670317b0f00a6a214cc"
+    },
+    "manuscript/02_methodology.md": {
+      "mode": 420,
+      "sha256": "c2a9f7f503f5aefb2f4f9968d25c6988cb812db347c492a059298e4c66ef9cf4"
+    },
+    "manuscript/03_results.md": {
+      "mode": 420,
+      "sha256": "859d63c3ba6c3462f0c698b864e1413aede3efdbefff038a887a63dd3ce7a003"
+    },
+    "manuscript/04_discussion.md": {
+      "mode": 420,
+      "sha256": "77624bade97a106f8020767d06027e01792233ad62f1d071bb9514c924489232"
+    },
+    "manuscript/99_references.md": {
+      "mode": 420,
+      "sha256": "a6d570f8184ed6541499051f49e534dff5a4e400c9f4294a40cab66b32813444"
+    },
+    "manuscript/AGENTS.md": {
+      "mode": 420,
+      "sha256": "bc30062072bc38aff26c52d221702503de3a9b480d569f787286e5bc9521af7f"
+    },
+    "manuscript/README.md": {
+      "mode": 420,
+      "sha256": "a833cf7d581977351208c64c320d22c9e4e4119cca881584531cfe969c610711"
+    },
+    "manuscript/config.yaml": {
+      "mode": 420,
+      "sha256": "cc27514e74d933c8afc5bf03fec56471b735e44c3ae9c950bafc39dcea5e1b4f"
+    },
+    "manuscript/config.yaml.example": {
+      "mode": 420,
+      "sha256": "e88aff1710ebc96df9acecaad8de6d0d1607b2bab60cca2c47ec53bde0d3f45e"
+    },
+    "manuscript/preamble.md": {
+      "mode": 420,
+      "sha256": "73e0e01e7df53451656e751624dd030c8a17f9be2e1814447cf359da7fc0797e"
+    },
+    "manuscript/references.bib": {
+      "mode": 420,
+      "sha256": "d6c63aa8ef1045e33daf99d91b804e2cc3869fd0af4d87dbae3e344e30849bc3"
+    },
+    "output/data/experiment_tree.json": {
+      "mode": 420,
+      "sha256": "51b1bafdf4dcc1c914c04e6ccf55614c9f312f229834aa2ba0ad4f1876895d98"
+    },
+    "pyproject.toml": {
+      "mode": 420,
+      "sha256": "4b2481aacd2d81da923e9aa5e65c16e73af65784a6887cff91c7a15953681324"
+    },
+    "scripts/AGENTS.md": {
+      "mode": 420,
+      "sha256": "670a0b937f5ded31b82a981b7ef5f9fcfcf9ba4c5e9c001980c6b5645c4d9dfd"
+    },
+    "scripts/README.md": {
+      "mode": 420,
+      "sha256": "34d7bc9e469c11c6a26aeaef8e55702b3bff413430b152fb3ba81c5734a23770"
+    },
+    "scripts/init_tree.py": {
+      "mode": 493,
+      "sha256": "9a4241bc9dced43b153ee34f273e78803bfb672bb35e033ddb625619d630df10"
+    },
+    "scripts/record_experiment.py": {
+      "mode": 493,
+      "sha256": "a9b817864719b0a09588501b9b1383eaedf8b889c9b673d9a7011ec288056ab2"
+    },
+    "scripts/report.py": {
+      "mode": 493,
+      "sha256": "1e40f318b4d0f97cb887792be35a02d8a5c6ee9740671eeccfc90cc2c1e47c44"
+    },
+    "scripts/z_generate_manuscript_variables.py": {
+      "mode": 493,
+      "sha256": "e3b3b5092b04538b124de80bb58cfbaf9f3893d8b170f2bc2378911f6bf9b0a2"
+    },
+    "src/AGENTS.md": {
+      "mode": 420,
+      "sha256": "9a5fc7f7b592df35fee38dd219d7c4cd59f0a58ca825017712784d3e8857ee29"
+    },
+    "src/README.md": {
+      "mode": 420,
+      "sha256": "c3e45c0dd10546ec3b00e8f5ab4aa1073f8ce4813bf8b36847e9d9c5e1e1df40"
+    },
+    "src/__init__.py": {
+      "mode": 420,
+      "sha256": "0ccad92cce5bb142c8444d23d1e6858fcac08d877002de7b1b59a66a940e6b9b"
+    },
+    "src/template_experiment_tree/__init__.py": {
+      "mode": 420,
+      "sha256": "5472cb3643e5dfec546c45de1a7cc1c75501c6f5321482d7f03cb0d47b6304e9"
+    },
+    "src/template_experiment_tree/manuscript_variables.py": {
+      "mode": 420,
+      "sha256": "121ef1ccdc223c802fa7dae4083a903443124141fc9f2b8aa52a0feb2412b852"
+    },
+    "src/template_experiment_tree/report.py": {
+      "mode": 420,
+      "sha256": "350ddd7638656778b2466c791e0a8306b95bc1234754ce84f8c94dd5a1bd8239"
+    },
+    "src/template_experiment_tree/store.py": {
+      "mode": 420,
+      "sha256": "14f8401308e5cd52a1077bdead1fc0656f36991e6e428f8bbf32f9be5c820b38"
+    },
+    "src/template_experiment_tree/tree.py": {
+      "mode": 420,
+      "sha256": "1c25e87aa0301564795c00293ab019e9df2da87759519901f5ae192946a48e93"
+    },
+    "tests/AGENTS.md": {
+      "mode": 420,
+      "sha256": "e747bb59717310333799a40d0e6b8fab083dbfe25de7858f4f36f0a989dbdea6"
+    },
+    "tests/README.md": {
+      "mode": 420,
+      "sha256": "73e36abebda81881e1bdbfca6daf5b0dde88b4ef1db339e57cb04c62ae90473b"
+    },
+    "tests/conftest.py": {
+      "mode": 420,
+      "sha256": "a0fb655aa144893ab847afde1325bcd3464eab550325e05dcf320cc0311bf7e8"
+    },
+    "tests/test_claim_ledger.py": {
+      "mode": 420,
+      "sha256": "e2920bc70221bc63b6d1787080d3d0172f77f72498fa56efcfe149ae83f47a59"
+    },
+    "tests/test_manifests.py": {
+      "mode": 420,
+      "sha256": "b531f078dfc4b873d2f79c933e7ea8aaed4281091adc3963f670ed055b6cb0ab"
+    },
+    "tests/test_manuscript_variables.py": {
+      "mode": 420,
+      "sha256": "3b5eb71ce339339f03916437d6218bacb900cdee9bd06b6337860db6071a1799"
+    },
+    "tests/test_report.py": {
+      "mode": 420,
+      "sha256": "665726091a300e800bcb78fab7031849ad44c40f3a8cd759d20a8562be54cb8f"
+    },
+    "tests/test_scripts_smoke.py": {
+      "mode": 420,
+      "sha256": "c6da1441379c9d0afaea740c437850556e08bdc2a31bb6e64c6f993cdeebe8ae"
+    },
+    "tests/test_store.py": {
+      "mode": 420,
+      "sha256": "073226f306384ee6ed44dbf100e4ae32bfbaed713a038d5f55f097a58164c1fb"
+    },
+    "tests/test_tree.py": {
+      "mode": 420,
+      "sha256": "ab1ed10b3172ee98873b125d2847bf8a0c37bb77ac50fa3ad44344d2cd9e8caa"
+    },
+    "uv.lock": {
+      "mode": 420,
+      "sha256": "92c5555bc9a9da77bcfb23291f84327797c321d258ad4ae5f122d748694365d7"
+    }
+  },
+  "schema_version": "template-publication-tree/1"
+}

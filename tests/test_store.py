@@ -110,3 +110,86 @@ def test_malformed_answered_record_raises_store_error():
     }
     with pytest.raises(ExperimentStoreError, match="malformed answered node"):
         tree_from_payload(payload)
+
+
+@pytest.mark.parametrize("status", ["provisional", "frozen"])
+def test_unanswered_node_with_answer_or_outcome_is_rejected(status):
+    payload = {
+        "schema_version": "experiment-tree-v1",
+        "nodes": [
+            {
+                "node_id": "A",
+                "title": "T",
+                "run_command": "cmd",
+                "status": status,
+                "answer": "not allowed",
+                "outcome": "win",
+            }
+        ],
+    }
+    with pytest.raises(ExperimentStoreError, match="only valid on answered nodes"):
+        tree_from_payload(payload)
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [("node_id", 123), ("title", None), ("run_command", None)],
+)
+def test_non_string_identity_fields_are_rejected(field, value):
+    payload = {
+        "schema_version": "experiment-tree-v1",
+        "nodes": [{"node_id": "A", "title": "T", "run_command": "cmd", field: value}],
+    }
+    with pytest.raises(ExperimentStoreError, match=f"{field} must be a string"):
+        tree_from_payload(payload)
+
+
+def test_boolean_round_number_is_rejected():
+    payload = {
+        "schema_version": "experiment-tree-v1",
+        "nodes": [{"node_id": "A", "title": "T", "run_command": "cmd", "round_number": True}],
+    }
+    with pytest.raises(ExperimentStoreError, match="round_number must be an integer"):
+        tree_from_payload(payload)
+
+
+def test_invalid_utf8_store_raises_store_error(tmp_path):
+    path = tmp_path / "bad.json"
+    path.write_bytes(b"\xff\xfe\x00")
+    with pytest.raises(ExperimentStoreError, match="not valid UTF-8"):
+        load_tree(path)
+
+
+def test_payload_and_node_records_must_be_objects():
+    with pytest.raises(ExperimentStoreError, match="JSON object"):
+        tree_from_payload([])
+    with pytest.raises(ExperimentStoreError, match="each node record"):
+        tree_from_payload({"schema_version": "experiment-tree-v1", "nodes": ["bad"]})
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "match"),
+    [
+        ("parent_id", 7, "parent_id must be a string or null"),
+        ("notes", "not-a-list", "notes must be a list"),
+        ("notes", [1], "notes entries must be strings"),
+    ],
+)
+def test_malformed_node_metadata_is_rejected(field, value, match):
+    payload = {
+        "schema_version": "experiment-tree-v1",
+        "nodes": [{"node_id": "A", "title": "T", "run_command": "cmd", field: value}],
+    }
+    with pytest.raises(ExperimentStoreError, match=match):
+        tree_from_payload(payload)
+
+
+def test_non_string_answer_on_answered_node_is_rejected():
+    payload = {
+        "schema_version": "experiment-tree-v1",
+        "nodes": [
+            {"node_id": "A", "title": "T", "run_command": "cmd", "status": "answered", "answer": 123, "outcome": "win"}
+        ],
+    }
+    with pytest.raises(ExperimentStoreError, match="answer and outcome must be strings"):
+        tree_from_payload(payload)

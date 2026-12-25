@@ -46,7 +46,7 @@ def tree_to_payload(tree: ExperimentTree) -> dict[str, Any]:
 def _parse_status(raw: dict[str, Any], node_id: str) -> NodeStatus:
     raw_status = raw.get("status", NodeStatus.PROVISIONAL.value)
     valid = {status.value for status in NodeStatus}
-    if raw_status not in valid:
+    if not isinstance(raw_status, str) or raw_status not in valid:
         raise ExperimentStoreError(f"node {node_id!r}: unknown status {raw_status!r}")
     return NodeStatus(raw_status)
 
@@ -55,7 +55,33 @@ def _parse_notes(raw: dict[str, Any], node_id: str) -> tuple[str, ...]:
     raw_notes = raw.get("notes", ())
     if not isinstance(raw_notes, (list, tuple)):
         raise ExperimentStoreError(f"node {node_id!r}: notes must be a list")
-    return tuple(str(item) for item in raw_notes)
+    for item in raw_notes:
+        if not isinstance(item, str):
+            raise ExperimentStoreError(f"node {node_id!r}: notes entries must be strings")
+    return tuple(raw_notes)
+
+
+def _require_string(raw: dict[str, Any], key: str, node_id: str) -> str:
+    value = raw.get(key)
+    if not isinstance(value, str):
+        raise ExperimentStoreError(f"node {node_id!r}: {key} must be a string")
+    return value
+
+
+def _parse_round_number(raw: dict[str, Any], node_id: str) -> int:
+    value = raw.get("round_number", 1)
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ExperimentStoreError(
+            f"malformed node record for {node_id!r}: round_number must be an integer"
+        )
+    return value
+
+
+def _parse_parent_id(raw: dict[str, Any], node_id: str) -> str | None:
+    value = raw.get("parent_id")
+    if value is not None and not isinstance(value, str):
+        raise ExperimentStoreError(f"node {node_id!r}: parent_id must be a string or null")
+    return value
 
 
 def tree_from_payload(payload: Any) -> ExperimentTree:
@@ -73,19 +99,26 @@ def tree_from_payload(payload: Any) -> ExperimentTree:
     for raw in raw_nodes:
         if not isinstance(raw, dict):
             raise ExperimentStoreError("each node record must be an object")
-        node_id = str(raw.get("node_id", ""))
+        raw_id = raw.get("node_id")
+        node_id = raw_id if isinstance(raw_id, str) else repr(raw_id)
         try:
             status = _parse_status(raw, node_id)
             node = tree.add_node(
-                node_id=str(raw["node_id"]),
-                title=str(raw["title"]),
-                run_command=str(raw["run_command"]),
-                parent_id=raw.get("parent_id"),
-                round_number=int(raw.get("round_number", 1)),
+                node_id=_require_string(raw, "node_id", node_id),
+                title=_require_string(raw, "title", node_id),
+                run_command=_require_string(raw, "run_command", node_id),
+                parent_id=_parse_parent_id(raw, node_id),
+                round_number=_parse_round_number(raw, node_id),
                 notes=_parse_notes(raw, node_id),
             )
             if status is NodeStatus.FROZEN:
                 tree.freeze_node(node.node_id)
+            if status is not NodeStatus.ANSWERED and (
+                raw.get("answer") is not None or raw.get("outcome") is not None
+            ):
+                raise ExperimentStoreError(
+                    f"node {node.node_id!r}: answer/outcome are only valid on answered nodes"
+                )
         except ExperimentStoreError:
             raise
         except KeyError as exc:
@@ -99,12 +132,15 @@ def tree_from_payload(payload: Any) -> ExperimentTree:
         if statuses[str(raw.get("node_id", ""))] is NodeStatus.ANSWERED:
             node_id = str(raw["node_id"])
             try:
+                raw_answer = raw.get("answer")
                 raw_outcome = raw.get("outcome")
-                tree.record_answer(
-                    node_id,
-                    str(raw.get("answer") or ""),
-                    "" if raw_outcome is None else str(raw_outcome),
-                )
+                if not isinstance(raw_answer, str) or not isinstance(raw_outcome, str):
+                    raise ExperimentStoreError(
+                        f"malformed answered node {node_id!r}: answer and outcome must be strings"
+                    )
+                tree.record_answer(node_id, raw_answer, raw_outcome)
+            except ExperimentStoreError:
+                raise
             except (KeyError, TypeError, ValueError) as exc:
                 raise ExperimentStoreError(f"malformed answered node {node_id!r}: {exc}") from exc
     try:
@@ -132,6 +168,10 @@ def load_tree(path: PathLike) -> ExperimentTree:
         payload = json.loads(source.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         raise ExperimentStoreError(f"tree store is not valid JSON: {exc}") from exc
+    except UnicodeDecodeError as exc:
+        raise ExperimentStoreError(f"tree store is not valid UTF-8: {exc}") from exc
+    except OSError as exc:
+        raise ExperimentStoreError(f"tree store could not be read: {exc}") from exc
     return tree_from_payload(payload)
 
 

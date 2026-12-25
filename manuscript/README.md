@@ -34,7 +34,7 @@ fails hydration. Never hand-type a result.
 ## Editing
 
 ```bash
-uv run python projects/templates/template_experiment_tree/scripts/z_generate_manuscript_variables.py
+uv run --locked python scripts/z_generate_manuscript_variables.py
 ```
 
 Claim boundary: no claim may cite a run that is not an answered node in the
