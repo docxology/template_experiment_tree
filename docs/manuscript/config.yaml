@@ -1,6 +1,7 @@
 paper:
   title: "An interface companion to the frozen experiment tree"
   subtitle: "Research record states, stored evidence, and manuscript projections"
+  version: "0.2.0"
 
 authors:
   - name: "Daniel Ari Friedman"
@@ -21,3 +22,9 @@ render:
     slides: false
     docx: false
     epub: false
+
+files:
+  - 00_abstract.md
+  - 01_record.md
+  - 02_projection.md
+  - 99_references.md

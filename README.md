@@ -124,3 +124,7 @@ concurrent writers and recovery from interrupted exports. The complete suites
 and native/provider acceptance remain opt-in; the template monorepo's
 `docs/development/ci.md` documents those additional lanes, and is not part of
 this standalone checkout.
+
+## Citation
+
+Cite this template using [CITATION.cff](CITATION.cff).
