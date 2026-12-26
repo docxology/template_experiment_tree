@@ -58,7 +58,7 @@
     },
     ".template-export.json": {
       "mode": 420,
-      "sha256": "9a421e2ad7ba051597bb6e497368a4560db8d58290f0692e5fd76eeb48bd05d6"
+      "sha256": "a7c504c943a9cca359adacac6303ceb050f4a411312b33d2b229090b38a430c2"
     },
     ".zenodo.json": {
       "mode": 420,
@@ -310,7 +310,7 @@
     },
     "src/template_experiment_tree/__init__.py": {
       "mode": 420,
-      "sha256": "5472cb3643e5dfec546c45de1a7cc1c75501c6f5321482d7f03cb0d47b6304e9"
+      "sha256": "666775d95982ab52393b59f12eee041fc4da1202338e8203104c5209221a889f"
     },
     "src/template_experiment_tree/manuscript_variables.py": {
       "mode": 420,

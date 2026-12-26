@@ -8,6 +8,8 @@ table, frozen nodes the in-progress register, and dead ends the
 discussion of negative results.
 """
 
+__version__ = "0.2.0"
+
 from template_experiment_tree.manuscript_variables import (
     ManuscriptVariablesError,
     generate_variables,
