@@ -72,7 +72,7 @@
     "src/AGENTS.md": "9a5fc7f7b592df35fee38dd219d7c4cd59f0a58ca825017712784d3e8857ee29",
     "src/README.md": "c3e45c0dd10546ec3b00e8f5ab4aa1073f8ce4813bf8b36847e9d9c5e1e1df40",
     "src/__init__.py": "0ccad92cce5bb142c8444d23d1e6858fcac08d877002de7b1b59a66a940e6b9b",
-    "src/template_experiment_tree/__init__.py": "5472cb3643e5dfec546c45de1a7cc1c75501c6f5321482d7f03cb0d47b6304e9",
+    "src/template_experiment_tree/__init__.py": "666775d95982ab52393b59f12eee041fc4da1202338e8203104c5209221a889f",
     "src/template_experiment_tree/manuscript_variables.py": "121ef1ccdc223c802fa7dae4083a903443124141fc9f2b8aa52a0feb2412b852",
     "src/template_experiment_tree/report.py": "350ddd7638656778b2466c791e0a8306b95bc1234754ce84f8c94dd5a1bd8239",
     "src/template_experiment_tree/store.py": "14f8401308e5cd52a1077bdead1fc0656f36991e6e428f8bbf32f9be5c820b38",
