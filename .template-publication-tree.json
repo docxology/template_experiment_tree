@@ -32,13 +32,25 @@
       "mode": 420,
       "sha256": "01fa89c06f7dea75082e139df113331db16c2755f7b1012a5461ee19e47a5d33"
     },
+    ".github/checks/_docxology_standard/__init__.py": {
+      "mode": 420,
+      "sha256": "3c4ca86c7845bc16c799d5683efe593a5df4ad1660bf75b31449162d940c0160"
+    },
+    ".github/checks/_docxology_standard/manuscript.py": {
+      "mode": 420,
+      "sha256": "edc95cb4dab45cd859b62d303c62e5232b8c3d0f60fa666564701a42b2a89cdc"
+    },
+    ".github/checks/render_manuscript.py": {
+      "mode": 420,
+      "sha256": "1ed5968e904581a72a3fcba901eeb72e84149d0d100a288c42f9d28c079d02f1"
+    },
     ".github/workflows/ci.yml": {
       "mode": 420,
       "sha256": "813f9eacfb3cbec98005165d242fdf5223fefa6bbe27ee7edf2c3a9237a121af"
     },
     ".github/workflows/manuscript-validation.yml": {
       "mode": 420,
-      "sha256": "6fd1aa8eef50cab8f3cdadeadef2bd96326ac04ca7a67eccc34d84452f56d917"
+      "sha256": "150bd474ab1ff1550958213f2f93c808853f36ce22e9fc29f3ad7f56e2fa54f4"
     },
     ".gitignore": {
       "mode": 420,
@@ -46,7 +58,7 @@
     },
     ".template-export.json": {
       "mode": 420,
-      "sha256": "8840c143ffeb41ffed6b1c498a39dc184c7f3dd2fc79abf38a61c69e0f707f63"
+      "sha256": "9a421e2ad7ba051597bb6e497368a4560db8d58290f0692e5fd76eeb48bd05d6"
     },
     ".zenodo.json": {
       "mode": 420,
@@ -268,14 +280,6 @@
       "mode": 420,
       "sha256": "34d7bc9e469c11c6a26aeaef8e55702b3bff413430b152fb3ba81c5734a23770"
     },
-    "scripts/_docxology_standard/__init__.py": {
-      "mode": 420,
-      "sha256": "3c4ca86c7845bc16c799d5683efe593a5df4ad1660bf75b31449162d940c0160"
-    },
-    "scripts/_docxology_standard/manuscript.py": {
-      "mode": 420,
-      "sha256": "edc95cb4dab45cd859b62d303c62e5232b8c3d0f60fa666564701a42b2a89cdc"
-    },
     "scripts/init_tree.py": {
       "mode": 493,
       "sha256": "9a4241bc9dced43b153ee34f273e78803bfb672bb35e033ddb625619d630df10"
@@ -283,10 +287,6 @@
     "scripts/record_experiment.py": {
       "mode": 493,
       "sha256": "a9b817864719b0a09588501b9b1383eaedf8b889c9b673d9a7011ec288056ab2"
-    },
-    "scripts/render_manuscript.py": {
-      "mode": 420,
-      "sha256": "6a8c920f7d8522843299cf8530cfc73288e674bc05b44f017ba146324fe775a0"
     },
     "scripts/report.py": {
       "mode": 493,
