@@ -42,7 +42,7 @@
     },
     ".template-export.json": {
       "mode": 420,
-      "sha256": "054042f99d3bee450560ea72bba0acb96d0971f95666b5213202356e356488cd"
+      "sha256": "b3a803ac51f9abc08ee1e39ee21cd82cf812fca8fb0645853f551621df34ac32"
     },
     ".zenodo.json": {
       "mode": 420,
@@ -52,9 +52,17 @@
       "mode": 420,
       "sha256": "41ba61d08ebd39ee9594ba8210b229eb40c33b2d809f7726bd417aa3e86a8fad"
     },
+    "CHANGELOG.md": {
+      "mode": 420,
+      "sha256": "0ea54719de69a832b82e3f0c9ef9c73e5b56b2241fdc186e591f2a9d3dcfcbf7"
+    },
     "CITATION.cff": {
       "mode": 420,
       "sha256": "7eea6c57cb72507972b97e237119ce83b7209e7df41b56777ce8929290b795b3"
+    },
+    "CONTRIBUTING.md": {
+      "mode": 420,
+      "sha256": "6eeddafcf607d984e457268bee89d455641c77bb28f03e90080a84f5fa6e9f8e"
     },
     "LICENSE": {
       "mode": 420,
@@ -62,7 +70,7 @@
     },
     "README.md": {
       "mode": 420,
-      "sha256": "0681b06365cfea81f14dc78abbe122fa563a4a992152bfba95c04d34fc7b9115"
+      "sha256": "de2355b6f31918b5e2aa721f22847770ed2771f11f93e830bb3418b57e9e4646"
     },
     "STANDALONE.md": {
       "mode": 420,
@@ -74,7 +82,11 @@
     },
     "codemeta.json": {
       "mode": 420,
-      "sha256": "74c75b8312f7af33e2db84094be36e44203646aa838b1b2a13250f4374c94992"
+      "sha256": "38c9513ba0bad5ada75d20b269901b8f0e173ca57953140ad13effdb59e01130"
+    },
+    "compliance_profile.yaml": {
+      "mode": 420,
+      "sha256": "5328d92553090bf9bb91b1b19813086eba680a8e8df06524f4816f6a11742a2c"
     },
     "data/AGENTS.md": {
       "mode": 420,
@@ -104,6 +116,30 @@
       "mode": 420,
       "sha256": "9071fec6ce7d11bcd54c726fdd9fd20116933e7645759fafe012749f342d4024"
     },
+    "docs/api/index.md": {
+      "mode": 420,
+      "sha256": "e5420c70765756499c01823e5bfc389b4526276e94076c5be37e75b37320ed5a"
+    },
+    "docs/documentation-index.md": {
+      "mode": 420,
+      "sha256": "0c0ac5e5466dc6bba8f06ea956890a94b33310e6f19a09527907a58c75bd1806"
+    },
+    "docs/guides/getting-started.md": {
+      "mode": 420,
+      "sha256": "c18580bb7b4f6e9c957471277bb5acf896351804316b07d1af0956ae81035704"
+    },
+    "docs/guides/manuscript-rendering.md": {
+      "mode": 420,
+      "sha256": "e28422add036b4f5cca30125d39444094ef754466229ec0e1b3d1add16f16640"
+    },
+    "docs/guides/testing.md": {
+      "mode": 420,
+      "sha256": "d6a422e3de1b9c2cc7dab9d17ec7674b693e090a02e9e00d93762ef8d0d59a24"
+    },
+    "docs/guides/versioning-and-releases.md": {
+      "mode": 420,
+      "sha256": "07c80d836c83deaaff0874d0e23bb39643ab89e8421faf06932fcbad450ce8dc"
+    },
     "docs/manuscript/00_abstract.md": {
       "mode": 420,
       "sha256": "894654d645325e1a5c56301aefa2bee972a26e958069077278a596d37cf9f7f2"
@@ -130,7 +166,27 @@
     },
     "docs/manuscript/config.yaml": {
       "mode": 420,
-      "sha256": "8da5815323d65715b902856a9d44a634a7f36e38f68f5d93c95ae4f917403e84"
+      "sha256": "5b1df08769b92128bb2f4a96f834a0df6cea50a5f74d7898a87f0402fa4e8948"
+    },
+    "docs/manuscript/figures/README.md": {
+      "mode": 420,
+      "sha256": "cdea6c5117f1eff49bc0d39702832e0a4258f27eb31a7e5ba996e7eca2569be8"
+    },
+    "docs/manuscript/references.bib": {
+      "mode": 420,
+      "sha256": "5f9d113ff0dee100e6333f8c3ac868701125c13ee4316d7f7709cbce4a378805"
+    },
+    "docs/releases/v0.2.0.md": {
+      "mode": 420,
+      "sha256": "741cf5fb082a8e7aed3c1bc1de69fd6a7a4e1a3633486a31309ad32c9d9d4dfa"
+    },
+    "docs/repository-standard.md": {
+      "mode": 420,
+      "sha256": "b9231457ae6d3b4c3af8c4f32f0e332b118bdacee738e0b328ed30968d1dee44"
+    },
+    "docs/verification.md": {
+      "mode": 420,
+      "sha256": "6b13e8c1cf73b327f0e1402b2d85ac13532106e9ac7b793c7ccec297e4ed543e"
     },
     "domain_profile.yaml": {
       "mode": 420,
@@ -195,6 +251,10 @@
     "pyproject.toml": {
       "mode": 420,
       "sha256": "4b2481aacd2d81da923e9aa5e65c16e73af65784a6887cff91c7a15953681324"
+    },
+    "run.sh": {
+      "mode": 493,
+      "sha256": "faa687f1f4597dfa4af3dac8c088f4e7adf47eb74beb984dc64610ae544e9769"
     },
     "scripts/AGENTS.md": {
       "mode": 420,
