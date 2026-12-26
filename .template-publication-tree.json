@@ -32,9 +32,25 @@
       "mode": 420,
       "sha256": "01fa89c06f7dea75082e139df113331db16c2755f7b1012a5461ee19e47a5d33"
     },
+    ".github/checks/_docxology_standard/__init__.py": {
+      "mode": 420,
+      "sha256": "3c4ca86c7845bc16c799d5683efe593a5df4ad1660bf75b31449162d940c0160"
+    },
+    ".github/checks/_docxology_standard/manuscript.py": {
+      "mode": 420,
+      "sha256": "edc95cb4dab45cd859b62d303c62e5232b8c3d0f60fa666564701a42b2a89cdc"
+    },
+    ".github/checks/render_manuscript.py": {
+      "mode": 420,
+      "sha256": "1ed5968e904581a72a3fcba901eeb72e84149d0d100a288c42f9d28c079d02f1"
+    },
     ".github/workflows/ci.yml": {
       "mode": 420,
       "sha256": "813f9eacfb3cbec98005165d242fdf5223fefa6bbe27ee7edf2c3a9237a121af"
+    },
+    ".github/workflows/manuscript-validation.yml": {
+      "mode": 420,
+      "sha256": "150bd474ab1ff1550958213f2f93c808853f36ce22e9fc29f3ad7f56e2fa54f4"
     },
     ".gitignore": {
       "mode": 420,
@@ -42,7 +58,7 @@
     },
     ".template-export.json": {
       "mode": 420,
-      "sha256": "336d7f5be90a9bccb0c6bfc7fa7b00ddcac053d7766f5c1a52811e6b20c4ac0f"
+      "sha256": "a7c504c943a9cca359adacac6303ceb050f4a411312b33d2b229090b38a430c2"
     },
     ".zenodo.json": {
       "mode": 420,
