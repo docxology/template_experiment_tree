@@ -550,7 +550,7 @@ wheels = [
 
 [[package]]
 name = "template-experiment-tree"
-version = "0.2.0"
+version = "2026.12.30"
 source = { editable = "." }
 dependencies = [
     { name = "matplotlib" },

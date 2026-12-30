@@ -40,11 +40,21 @@ def test_publication_manifest_hashes_match_files():
 def test_manifests_cover_the_tracked_export_layout():
     if not (PROJECT_ROOT / ".git").exists():
         pytest.skip("manifest scope check requires a git checkout")
-    tracked = set(
-        subprocess.check_output(["git", "-C", str(PROJECT_ROOT), "ls-files"], text=True).splitlines()
+    output = subprocess.check_output(
+        ["git", "-C", str(PROJECT_ROOT), "ls-files", "--stage", "-z"]
     )
-    required = tracked - MANIFEST_FILES
+    modes = {}
+    for row in output.decode("utf-8").split("\0"):
+        if row:
+            fields, relative = row.split("\t", 1)
+            mode, _, stage = fields.split()
+            assert stage == "0" and mode in {"100644", "100755"}, relative
+            modes[relative] = int(mode, 8) & 0o777
+
+    required = modes.keys() - MANIFEST_FILES
     export_files = set(json.loads(EXPORT_MANIFEST.read_text(encoding="utf-8"))["files"])
-    publication_files = set(json.loads(PUBLICATION_MANIFEST.read_text(encoding="utf-8"))["files"])
+    published = json.loads(PUBLICATION_MANIFEST.read_text(encoding="utf-8"))["files"]
     assert export_files == required
-    assert publication_files == required | {".template-export.json"}
+    assert set(published) == required | {".template-export.json"}
+    for relative, entry in published.items():
+        assert entry["mode"] == modes[relative], f"stale mode: {relative}"

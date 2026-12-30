@@ -70,11 +70,10 @@ the target directly and returns its path.
   writes and returns the variables mapping, including the `exp_sections`
   Markdown fragments. With `require_answered=True`, a store with no
   answered nodes raises `ManuscriptVariablesError` before the write.
-  `resolve_tokens` separately resolves placeholders in top-level string
-  values of a mapping and raises `ManuscriptVariablesError` for an unbacked
-  complete token or an unclosed `{{` placeholder. Placeholders are resolved
-  in a single pass over the template, so literal `{{` inside a replacement
-  value is preserved.
+  `resolve_tokens` substitutes tokens in top-level string values of a mapping.
+  It raises `ManuscriptVariablesError` when a token has no matching variable
+  or a pair of opening braces has no closing pair. It processes each string
+  once, preserving any braces contained in a replacement value.
 - [`z_generate_manuscript_variables.py`](../../scripts/z_generate_manuscript_variables.py)
   imports only the project-local `template_experiment_tree` package. It
   writes `output/data/manuscript_variables.json`, then resolves the

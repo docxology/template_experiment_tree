@@ -49,7 +49,7 @@
       "sha256": "edc95cb4dab45cd859b62d303c62e5232b8c3d0f60fa666564701a42b2a89cdc"
     },
     ".github/checks/render_manuscript.py": {
-      "mode": 420,
+      "mode": 493,
       "sha256": "1ed5968e904581a72a3fcba901eeb72e84149d0d100a288c42f9d28c079d02f1"
     },
     ".github/workflows/ci.yml": {
@@ -66,23 +66,23 @@
     },
     ".template-export.json": {
       "mode": 420,
-      "sha256": "a70980ac160f452afab7ffb7caef128b4cc5e69a78f925fca7fd49fed0b64240"
+      "sha256": "a4d82a2568b8cb8fa0df3318e5d1ae85c66294b6ddded6bbadeba04dd27279d1"
     },
     ".zenodo.json": {
       "mode": 420,
-      "sha256": "38ee95a56cb8f7a456a6bdb4cd908f80e5051c43ab507f16035dc05c59e4957a"
+      "sha256": "901f189925b0dd7e18fd3f6d3477014742bf8da599de26b54f43f7f06bfb5945"
     },
     "AGENTS.md": {
       "mode": 420,
-      "sha256": "41ba61d08ebd39ee9594ba8210b229eb40c33b2d809f7726bd417aa3e86a8fad"
+      "sha256": "eb7ea197060909135b7925df075c9715766f64cb76229d4f95ab911924d84879"
     },
     "CHANGELOG.md": {
       "mode": 420,
-      "sha256": "0ea54719de69a832b82e3f0c9ef9c73e5b56b2241fdc186e591f2a9d3dcfcbf7"
+      "sha256": "87c48eeac98af77fd693b8eb2d165aeb4feabe02c963edd0168672fa6f4c92c7"
     },
     "CITATION.cff": {
       "mode": 420,
-      "sha256": "7eea6c57cb72507972b97e237119ce83b7209e7df41b56777ce8929290b795b3"
+      "sha256": "a1eb6612df9d260b79c8da30c0f46a84cd19d039e55a8e5aca9dced750c8a6f9"
     },
     "CONTRIBUTING.md": {
       "mode": 420,
@@ -94,19 +94,19 @@
     },
     "README.md": {
       "mode": 420,
-      "sha256": "de2355b6f31918b5e2aa721f22847770ed2771f11f93e830bb3418b57e9e4646"
+      "sha256": "3f8f2628d96828e08175f9087d31f98a16adf7b3d509b024e27ea0afd0a4f93b"
     },
     "STANDALONE.md": {
       "mode": 420,
-      "sha256": "8de674b437f89669b51a628136dfed54aca2e4418105a9d8fa8c47abeadcee26"
+      "sha256": "5380cff881c738cf183dbb287221848830292439080700257d4066ef334d428a"
     },
     "TODO.md": {
       "mode": 420,
-      "sha256": "a85e725175dd682a997254c6b40a0285f5002ce8fb925ab8ecb405a67aec299f"
+      "sha256": "a8de165757d43b3493a74655ff80c04cc7093ebf952f1cb430a9fe3e62448e1a"
     },
     "codemeta.json": {
       "mode": 420,
-      "sha256": "38c9513ba0bad5ada75d20b269901b8f0e173ca57953140ad13effdb59e01130"
+      "sha256": "3b99862c3fead3043562b2ea554692a1bec6532b0a606ab28c8e7ea282fe05f6"
     },
     "compliance_profile.yaml": {
       "mode": 420,
@@ -138,7 +138,7 @@
     },
     "docs/api/README.md": {
       "mode": 420,
-      "sha256": "9071fec6ce7d11bcd54c726fdd9fd20116933e7645759fafe012749f342d4024"
+      "sha256": "0bb356bce20dd5790769bcb917cb8ff94da9d259dcb13f1c6972da79deb14403"
     },
     "docs/api/index.md": {
       "mode": 420,
@@ -158,11 +158,11 @@
     },
     "docs/guides/testing.md": {
       "mode": 420,
-      "sha256": "d6a422e3de1b9c2cc7dab9d17ec7674b693e090a02e9e00d93762ef8d0d59a24"
+      "sha256": "6c32bafc08dc21165a5dbaec65390f96ea6f6fc7a43de628ad892212ac6a0782"
     },
     "docs/guides/versioning-and-releases.md": {
       "mode": 420,
-      "sha256": "07c80d836c83deaaff0874d0e23bb39643ab89e8421faf06932fcbad450ce8dc"
+      "sha256": "f78263b684842a088b4fa47b2027bff35728650cedc95a4b67d0bed82d184787"
     },
     "docs/manuscript/00_abstract.md": {
       "mode": 420,
@@ -186,11 +186,11 @@
     },
     "docs/manuscript/README.md": {
       "mode": 420,
-      "sha256": "f8031c9b23180da73f4764432004443b45e09d9cacb4b1e19bcdd05f08f4fe73"
+      "sha256": "70aa0856b13645b824898926c676eb9aff387800246a25893a4c21f3cadec8b4"
     },
     "docs/manuscript/config.yaml": {
       "mode": 420,
-      "sha256": "5b1df08769b92128bb2f4a96f834a0df6cea50a5f74d7898a87f0402fa4e8948"
+      "sha256": "44de8139a6ea7dae785596726da64b1ad4c3d8073169e6cc18c4bbdbddccaf58"
     },
     "docs/manuscript/figures/README.md": {
       "mode": 420,
@@ -210,7 +210,7 @@
     },
     "docs/verification.md": {
       "mode": 420,
-      "sha256": "6b13e8c1cf73b327f0e1402b2d85ac13532106e9ac7b793c7ccec297e4ed543e"
+      "sha256": "5ecf0c56c2c3427a17d20d4e62511e20ddfdb9bfdc03be0a01e0e455a9cb1186"
     },
     "domain_profile.yaml": {
       "mode": 420,
@@ -254,7 +254,7 @@
     },
     "manuscript/config.yaml": {
       "mode": 420,
-      "sha256": "cc27514e74d933c8afc5bf03fec56471b735e44c3ae9c950bafc39dcea5e1b4f"
+      "sha256": "c0ab0108c36f41d7fc704fb4a6a8e62a3e039b0c7ed4c948badf6839ccd77f47"
     },
     "manuscript/config.yaml.example": {
       "mode": 420,
@@ -274,11 +274,11 @@
     },
     "pyproject.toml": {
       "mode": 420,
-      "sha256": "4b2481aacd2d81da923e9aa5e65c16e73af65784a6887cff91c7a15953681324"
+      "sha256": "4d844d1b965640a8b99ecd89df1ce96d4e2fff44bf9018e6e308e33ae3388477"
     },
     "run.sh": {
       "mode": 493,
-      "sha256": "faa687f1f4597dfa4af3dac8c088f4e7adf47eb74beb984dc64610ae544e9769"
+      "sha256": "5728963795b7792b1219847f7b012d780c0347249e31359cff040a53f490ace7"
     },
     "scripts/AGENTS.md": {
       "mode": 420,
@@ -318,7 +318,7 @@
     },
     "src/template_experiment_tree/__init__.py": {
       "mode": 420,
-      "sha256": "666775d95982ab52393b59f12eee041fc4da1202338e8203104c5209221a889f"
+      "sha256": "0a7778a73c06cd6689903ecb0a3c5c1b5734a927b0c2e4b9a36afab754aa8914"
     },
     "src/template_experiment_tree/manuscript_variables.py": {
       "mode": 420,
@@ -354,7 +354,7 @@
     },
     "tests/test_manifests.py": {
       "mode": 420,
-      "sha256": "b531f078dfc4b873d2f79c933e7ea8aaed4281091adc3963f670ed055b6cb0ab"
+      "sha256": "888e2032b7021cd92218033cbc8a7d327e4c112a21861d34403b6d5c754656a7"
     },
     "tests/test_manuscript_variables.py": {
       "mode": 420,
@@ -366,7 +366,7 @@
     },
     "tests/test_scripts_smoke.py": {
       "mode": 420,
-      "sha256": "c6da1441379c9d0afaea740c437850556e08bdc2a31bb6e64c6f993cdeebe8ae"
+      "sha256": "4c7fe3d8f9c1368aa093b4677ff9f01da6743e768027b823acdb047dcec60374"
     },
     "tests/test_store.py": {
       "mode": 420,
@@ -378,7 +378,7 @@
     },
     "uv.lock": {
       "mode": 420,
-      "sha256": "92c5555bc9a9da77bcfb23291f84327797c321d258ad4ae5f122d748694365d7"
+      "sha256": "c2a68185a8567e06c635d898429f3fb97fe36cbf7ff6b685733f34bb60cdf625"
     }
   },
   "schema_version": "template-publication-tree/1"

@@ -1,6 +1,8 @@
 """Subprocess smoke tests for the thin orchestrators (real execution)."""
 
 import json
+import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -12,6 +14,25 @@ from template_experiment_tree.store import save_tree
 from template_experiment_tree.tree import ExperimentTree
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_run_sh_installs_test_dependencies_before_pytest() -> None:
+    # Inspect the actual invocation without recursively starting this suite.
+    script = (PROJECT_ROOT / "run.sh").read_text(encoding="utf-8")
+    commands = [shlex.split(line) for line in script.splitlines() if line.startswith("uv run ")]
+    (command,) = [args for args in commands if "pytest" in args]
+    options = command[2 : command.index("pytest")]
+    assert "--locked" in options
+    assert ("--extra", "dev") in zip(options, options[1:])
+
+
+@pytest.mark.parametrize("filename", ["AGENTS.md", "TODO.md"])
+def test_contributor_links_stay_within_checkout(filename: str) -> None:
+    text = (PROJECT_ROOT / filename).read_text(encoding="utf-8")
+    for target in re.findall(r"\]\(([^)]+)\)", text):
+        if "://" not in target:
+            path = (PROJECT_ROOT / target.partition("#")[0]).resolve()
+            assert path.is_relative_to(PROJECT_ROOT) and path.exists(), target
 
 
 @pytest.fixture

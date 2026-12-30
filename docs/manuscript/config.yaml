@@ -1,7 +1,7 @@
 paper:
   title: "An interface companion to the frozen experiment tree"
   subtitle: "Research record states, stored evidence, and manuscript projections"
-  version: "0.2.0"
+  version: "2026.12.30"
 
 authors:
   - name: "Daniel Ari Friedman"
@@ -9,6 +9,7 @@ authors:
 publication:
   repository_url: "https://github.com/docxology/template_experiment_tree"
   release_status: "unreleased"
+  intended_version: "2026.12.30"
 
 metadata:
   language: "en"
@@ -18,7 +19,7 @@ manuscript_dir: "docs/manuscript"
 render:
   formats:
     pdf: true
-    html: false
+    html: true
     slides: false
     docx: false
     epub: false

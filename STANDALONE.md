@@ -7,7 +7,7 @@
 
 - [Public source](https://github.com/docxology/template/tree/main/projects/templates/template_experiment_tree)
 - Planned standalone repository `docxology/template_experiment_tree`
-- Intended / published version: `0.2.0 pending; unpublished draft`
+- Intended / published version: `2026.12.30 pending; unpublished draft`
 - Stable concept DOI: n/a
 - Latest deposited version DOI: n/a
 - Additional declared locations: none declared
@@ -49,7 +49,7 @@ From the copied or exported project directory:
 
 ```bash
 uv sync --locked --extra dev
-uv run --locked pytest tests/ --cov=src --cov-fail-under=90
+uv run --locked --extra dev pytest tests/ --cov=src --cov-fail-under=90
 ```
 
 For repository-wide checks, return to the template repository root:

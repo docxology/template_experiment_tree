@@ -23,7 +23,11 @@ Technical reference for the living-record exemplar. Companion to
 
 - Deterministic, offline, no mocks; 90% coverage floor on `src/`.
 - Scripts are thin orchestrators importing from `src/`.
-- Qualified pipeline name: `templates/template_experiment_tree`.
+- The bundled exemplar uses `templates/template_experiment_tree`. Follow
+  [the companion guide](docs/manuscript/README.md) for the standalone
+  `working/template_experiment_tree` build.
+- Keep secrets outside the checkout. Never force-push a shared branch or
+  move a release tag. Do not publish without maintainer authorization.
 
 
 ## Ground Truth
@@ -35,6 +39,6 @@ Technical reference for the living-record exemplar. Companion to
 | Manuscript values | generated `{{EXP_*}}` variables from `manuscript_variables.json`; a token with no tree backing fails |
 | Configuration | `manuscript/config.yaml` |
 
-Decision memory and verifier hardening follow [`docs/rules/memory_and_decision_records.md`](../../../docs/rules/memory_and_decision_records.md):
+Decision memory and verifier hardening follow [`docs/rules/memory_and_decision_records.md`](https://github.com/docxology/template/blob/main/docs/rules/memory_and_decision_records.md):
 record every experiment as an answered tree node with its evidence path, and
 never edit answered nodes (regenerate the manuscript from the tree instead).
