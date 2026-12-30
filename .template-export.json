@@ -8,6 +8,8 @@
     ".agents/skills/template-experiment-tree/AGENTS.md": "546490366bcc8f68e940552f58eee31a7abad7bd5a99976d7d526c0b82740eb6",
     ".agents/skills/template-experiment-tree/README.md": "ffa25397cb9f81d4181a53049391d012fba9ff4ac761427ac26111de67bb840a",
     ".agents/skills/template-experiment-tree/SKILL.md": "01fa89c06f7dea75082e139df113331db16c2755f7b1012a5461ee19e47a5d33",
+    ".docxology/.sidecar-lock.toml": "a8bd0fca36f5a685a6d3128017674f8fb8b6abddf32467b128cac12680a74d71",
+    ".docxology/manifest.toml": "eb3fc345b6f5df3b62aeb873dc3a95ab7be4f34fad34af88df8cffc28c5b4783",
     ".github/checks/_docxology_standard/__init__.py": "3c4ca86c7845bc16c799d5683efe593a5df4ad1660bf75b31449162d940c0160",
     ".github/checks/_docxology_standard/manuscript.py": "edc95cb4dab45cd859b62d303c62e5232b8c3d0f60fa666564701a42b2a89cdc",
     ".github/checks/render_manuscript.py": "1ed5968e904581a72a3fcba901eeb72e84149d0d100a288c42f9d28c079d02f1",
