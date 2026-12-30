@@ -8,7 +8,7 @@ table, frozen nodes the in-progress register, and dead ends the
 discussion of negative results.
 """
 
-__version__ = "0.2.0"
+__version__ = "2026.12.30"
 
 from template_experiment_tree.manuscript_variables import (
     ManuscriptVariablesError,
