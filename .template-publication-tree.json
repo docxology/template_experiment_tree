@@ -32,6 +32,14 @@
       "mode": 420,
       "sha256": "01fa89c06f7dea75082e139df113331db16c2755f7b1012a5461ee19e47a5d33"
     },
+    ".docxology/.sidecar-lock.toml": {
+      "mode": 420,
+      "sha256": "a8bd0fca36f5a685a6d3128017674f8fb8b6abddf32467b128cac12680a74d71"
+    },
+    ".docxology/manifest.toml": {
+      "mode": 420,
+      "sha256": "eb3fc345b6f5df3b62aeb873dc3a95ab7be4f34fad34af88df8cffc28c5b4783"
+    },
     ".github/checks/_docxology_standard/__init__.py": {
       "mode": 420,
       "sha256": "3c4ca86c7845bc16c799d5683efe593a5df4ad1660bf75b31449162d940c0160"
@@ -58,7 +66,7 @@
     },
     ".template-export.json": {
       "mode": 420,
-      "sha256": "a7c504c943a9cca359adacac6303ceb050f4a411312b33d2b229090b38a430c2"
+      "sha256": "a70980ac160f452afab7ffb7caef128b4cc5e69a78f925fca7fd49fed0b64240"
     },
     ".zenodo.json": {
       "mode": 420,
