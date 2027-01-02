@@ -54,7 +54,7 @@
     },
     ".github/workflows/ci.yml": {
       "mode": 420,
-      "sha256": "813f9eacfb3cbec98005165d242fdf5223fefa6bbe27ee7edf2c3a9237a121af"
+      "sha256": "ae26239bf2127d31b447fdccdf3440798698c9223caae50bdbf383fb2c5a881b"
     },
     ".github/workflows/manuscript-validation.yml": {
       "mode": 420,
@@ -66,7 +66,7 @@
     },
     ".template-export.json": {
       "mode": 420,
-      "sha256": "a4d82a2568b8cb8fa0df3318e5d1ae85c66294b6ddded6bbadeba04dd27279d1"
+      "sha256": "2b83e9732c451fa1f75582c6d058edcf7f0828a872434174dd0dda8698434610"
     },
     ".zenodo.json": {
       "mode": 420,
