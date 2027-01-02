@@ -39,6 +39,22 @@ def test_render_markdown_sections():
     assert "halving made it worse" in text
 
 
+def test_results_tables_keep_pipes_and_multiline_answers_inside_cells():
+    tree = ExperimentTree()
+    tree.add_node("E|001", r"Before \| After", "echo before | tee result.txt")
+    answer = "Observed 3 | 5\nRepeated once."
+    node = tree.record_answer("E|001", answer, "win")
+
+    record_row = (
+        r"| E\|001 | Before \| After | win | R1 | `echo before \| tee result.txt` | "
+        r"Observed 3 \| 5 Repeated once. |"
+    )
+    manuscript_row = r"| E\|001 | win | Observed 3 \| 5 Repeated once. |"
+    assert record_row in render_markdown(tree).splitlines()
+    assert manuscript_row in flatten_sections(tree)["results"].splitlines()
+    assert node.answer == answer
+
+
 def test_render_markdown_empty_tree():
     tree = ExperimentTree()
     tree.add_node("P", "Planned only", "cmd planned")
