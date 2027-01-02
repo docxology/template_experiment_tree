@@ -7,7 +7,10 @@ store format is a plain, deterministic, human-reviewable JSON document.
 from __future__ import annotations
 
 import json
+import os
+import stat
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Any, Union
 
 from template_experiment_tree.tree import ExperimentNode, ExperimentTree, NodeStatus
@@ -151,11 +154,25 @@ def tree_from_payload(payload: Any) -> ExperimentTree:
 
 
 def save_tree(tree: ExperimentTree, path: PathLike) -> Path:
-    """Write the tree as deterministic JSON and return the path."""
+    """Atomically replace the store with deterministic JSON and return its path."""
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
+    destination = target.resolve()
     text = json.dumps(tree_to_payload(tree), indent=2, sort_keys=False) + "\n"
-    target.write_text(text, encoding="utf-8")
+    try:
+        mode = stat.S_IMODE(destination.stat().st_mode)
+    except FileNotFoundError:
+        mode = None
+
+    with TemporaryDirectory(prefix=".experiment-tree-", dir=destination.parent) as directory:
+        staged = Path(directory) / "tree.json"
+        with staged.open("w", encoding="utf-8") as stream:
+            stream.write(text)
+            stream.flush()
+            os.fsync(stream.fileno())
+        if mode is not None:
+            staged.chmod(mode)
+        staged.replace(destination)
     return target
 
 

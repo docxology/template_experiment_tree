@@ -81,7 +81,7 @@
     "src/template_experiment_tree/__init__.py": "0a7778a73c06cd6689903ecb0a3c5c1b5734a927b0c2e4b9a36afab754aa8914",
     "src/template_experiment_tree/manuscript_variables.py": "121ef1ccdc223c802fa7dae4083a903443124141fc9f2b8aa52a0feb2412b852",
     "src/template_experiment_tree/report.py": "350ddd7638656778b2466c791e0a8306b95bc1234754ce84f8c94dd5a1bd8239",
-    "src/template_experiment_tree/store.py": "14f8401308e5cd52a1077bdead1fc0656f36991e6e428f8bbf32f9be5c820b38",
+    "src/template_experiment_tree/store.py": "895df149e34db6741df270413572597e9186fca9dae353a3206b5b1862503d2c",
     "src/template_experiment_tree/tree.py": "1c25e87aa0301564795c00293ab019e9df2da87759519901f5ae192946a48e93",
     "tests/AGENTS.md": "e747bb59717310333799a40d0e6b8fab083dbfe25de7858f4f36f0a989dbdea6",
     "tests/README.md": "73e36abebda81881e1bdbfca6daf5b0dde88b4ef1db339e57cb04c62ae90473b",
@@ -91,7 +91,7 @@
     "tests/test_manuscript_variables.py": "3b5eb71ce339339f03916437d6218bacb900cdee9bd06b6337860db6071a1799",
     "tests/test_report.py": "665726091a300e800bcb78fab7031849ad44c40f3a8cd759d20a8562be54cb8f",
     "tests/test_scripts_smoke.py": "4c7fe3d8f9c1368aa093b4677ff9f01da6743e768027b823acdb047dcec60374",
-    "tests/test_store.py": "073226f306384ee6ed44dbf100e4ae32bfbaed713a038d5f55f097a58164c1fb",
+    "tests/test_store.py": "a83763a7823178a453dc6862a8cc26024af6c7579cf069e9224729f630fe1fb0",
     "tests/test_tree.py": "ab1ed10b3172ee98873b125d2847bf8a0c37bb77ac50fa3ad44344d2cd9e8caa",
     "uv.lock": "c2a68185a8567e06c635d898429f3fb97fe36cbf7ff6b685733f34bb60cdf625"
   },
