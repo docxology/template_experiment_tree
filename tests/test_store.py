@@ -66,6 +66,23 @@ def test_save_replaces_an_existing_store_without_mutating_its_old_bytes(tmp_path
     assert set(tmp_path.iterdir()) == {target, snapshot}
 
 
+def test_empty_save_preserves_an_existing_store(tmp_path):
+    target = save_tree(make_tree(), tmp_path / "store.json")
+    original_bytes = target.read_bytes()
+    empty = ExperimentTree()
+
+    with pytest.raises(ExperimentStoreError, match="non-empty nodes"):
+        save_tree(empty, target)
+
+    assert target.read_bytes() == original_bytes
+    assert [node.node_id for node in load_tree(target).nodes()] == ["E001", "E002"]
+
+    other = tmp_path / "uncreated" / "store.json"
+    with pytest.raises(ExperimentStoreError, match="non-empty nodes"):
+        save_tree(empty, other)
+    assert not other.parent.exists()
+
+
 def test_load_missing_and_invalid_json_fail(tmp_path):
     with pytest.raises(ExperimentStoreError, match="not found"):
         load_tree(tmp_path / "missing.json")

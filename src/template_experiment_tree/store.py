@@ -156,9 +156,12 @@ def tree_from_payload(payload: Any) -> ExperimentTree:
 def save_tree(tree: ExperimentTree, path: PathLike) -> Path:
     """Atomically replace the store with deterministic JSON and return its path."""
     target = Path(path)
+    payload = tree_to_payload(tree)
+    if not payload["nodes"]:
+        raise ExperimentStoreError("tree payload must contain a non-empty nodes list")
+    text = json.dumps(payload, indent=2, sort_keys=False) + "\n"
     target.parent.mkdir(parents=True, exist_ok=True)
     destination = target.resolve()
-    text = json.dumps(tree_to_payload(tree), indent=2, sort_keys=False) + "\n"
     try:
         mode = stat.S_IMODE(destination.stat().st_mode)
     except FileNotFoundError:
