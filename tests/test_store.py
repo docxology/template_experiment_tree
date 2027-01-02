@@ -1,6 +1,8 @@
 """Store round-trip and negative-control tests (real files, no mocks)."""
 
 import json
+import os
+import stat
 from pathlib import Path
 
 import pytest
@@ -44,6 +46,24 @@ def test_save_creates_parents_and_is_deterministic(tmp_path):
     second = save_tree(tree, tmp_path / "nested" / "dir" / "store2.json")
     assert first.read_text() == second.read_text()
     assert default_store_path(tmp_path) == tmp_path / "output" / "data" / "experiment_tree.json"
+
+
+def test_save_replaces_an_existing_store_without_mutating_its_old_bytes(tmp_path):
+    target = save_tree(make_tree(), tmp_path / "store.json")
+    target.chmod(0o640)
+    initial_mode = stat.S_IMODE(target.stat().st_mode)
+    original_bytes = target.read_bytes()
+
+    snapshot = tmp_path / "snapshot.json"
+    os.link(target, snapshot)
+    updated = make_tree()
+    updated.add_node("E003", "Follow-up", "python scripts/run_baseline.py --scale 0.25", parent_id="E001")
+
+    assert save_tree(updated, target) == target
+    assert [node.node_id for node in load_tree(target).nodes()] == ["E001", "E002", "E003"]
+    assert snapshot.read_bytes() == original_bytes
+    assert stat.S_IMODE(target.stat().st_mode) == initial_mode
+    assert set(tmp_path.iterdir()) == {target, snapshot}
 
 
 def test_load_missing_and_invalid_json_fail(tmp_path):
