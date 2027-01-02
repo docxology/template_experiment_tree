@@ -66,7 +66,7 @@
     },
     ".template-export.json": {
       "mode": 420,
-      "sha256": "529e363f38ed9d11f62e11ce1a662e87589665ba8f08316fb6e1233307f45875"
+      "sha256": "e05e646be87e2e5d7907e63d745367907b6265c01704225c5899bf431aa3e73d"
     },
     ".zenodo.json": {
       "mode": 420,
@@ -326,7 +326,7 @@
     },
     "src/template_experiment_tree/report.py": {
       "mode": 420,
-      "sha256": "350ddd7638656778b2466c791e0a8306b95bc1234754ce84f8c94dd5a1bd8239"
+      "sha256": "cc250de35f8e72a5f7498ce457fc9602fd39c780f8701e8e86216bf8d077dfc8"
     },
     "src/template_experiment_tree/store.py": {
       "mode": 420,
@@ -362,7 +362,7 @@
     },
     "tests/test_report.py": {
       "mode": 420,
-      "sha256": "665726091a300e800bcb78fab7031849ad44c40f3a8cd759d20a8562be54cb8f"
+      "sha256": "d1fbf7cdd4f257abbdf6453184e86b5318b0183aa28460230e44dc17dd2b250c"
     },
     "tests/test_scripts_smoke.py": {
       "mode": 420,
