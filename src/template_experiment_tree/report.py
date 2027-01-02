@@ -7,6 +7,7 @@ so the paper is always a projection of the tree state.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping
 from typing import Any
 
@@ -32,10 +33,15 @@ def summarize(tree: ExperimentTree) -> dict[str, Any]:
     }
 
 
-def _table_row(node: ExperimentNode) -> str:
-    answer = (node.answer or "").replace("|", "\\|")
-    command = node.run_command.replace("|", "\\|")
-    return f"| {node.node_id} | {node.title} | {node.outcome} | R{node.round_number} | `{command}` | {answer} |"
+_UNESCAPED_PIPE = re.compile(r"(?<!\\)((?:\\\\)*)\|")
+
+
+def _table_row(*cells: str) -> str:
+    """Render literal cell boundaries with one physical line per row."""
+    escaped = (
+        _UNESCAPED_PIPE.sub(r"\1\\|", " ".join(cell.splitlines())) for cell in cells
+    )
+    return "| " + " | ".join(escaped) + " |"
 
 
 def render_markdown(tree: ExperimentTree) -> str:
@@ -55,7 +61,17 @@ def render_markdown(tree: ExperimentTree) -> str:
     lines.append("| --- | --- | --- | --- | --- | --- |")
     answered = tree.by_status(NodeStatus.ANSWERED)
     if answered:
-        lines.extend(_table_row(node) for node in answered)
+        lines.extend(
+            _table_row(
+                node.node_id,
+                node.title,
+                node.outcome or "",
+                f"R{node.round_number}",
+                f"`{node.run_command}`",
+                node.answer or "",
+            )
+            for node in answered
+        )
     else:
         lines.append("| - | No answered experiments yet | | | | |")
     lines.append("")
@@ -126,8 +142,7 @@ def _section_results(tree: ExperimentTree) -> str:
         return "No answered experiments yet."
     rows = ["| Node | Outcome | Answer |", "| --- | --- | --- |"]
     rows.extend(
-        "| {} | {} | {} |".format(node.node_id, node.outcome, (node.answer or "").replace("|", "\\|"))
-        for node in answered
+        _table_row(node.node_id, node.outcome or "", node.answer or "") for node in answered
     )
     return "\n".join(rows)
 
