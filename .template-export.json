@@ -13,7 +13,7 @@
     ".github/checks/_docxology_standard/__init__.py": "3c4ca86c7845bc16c799d5683efe593a5df4ad1660bf75b31449162d940c0160",
     ".github/checks/_docxology_standard/manuscript.py": "edc95cb4dab45cd859b62d303c62e5232b8c3d0f60fa666564701a42b2a89cdc",
     ".github/checks/render_manuscript.py": "1ed5968e904581a72a3fcba901eeb72e84149d0d100a288c42f9d28c079d02f1",
-    ".github/workflows/ci.yml": "813f9eacfb3cbec98005165d242fdf5223fefa6bbe27ee7edf2c3a9237a121af",
+    ".github/workflows/ci.yml": "ae26239bf2127d31b447fdccdf3440798698c9223caae50bdbf383fb2c5a881b",
     ".github/workflows/manuscript-validation.yml": "150bd474ab1ff1550958213f2f93c808853f36ce22e9fc29f3ad7f56e2fa54f4",
     ".gitignore": "c2b0ac921b883e548ad99018cbee66e7a934c1cc432c14acb27598096aedc801",
     ".zenodo.json": "901f189925b0dd7e18fd3f6d3477014742bf8da599de26b54f43f7f06bfb5945",
